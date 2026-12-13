@@ -2,6 +2,8 @@
   "driver_id": "antigravity",
   "aliases": ["agy"],
   "install_marker": ".gemini/antigravity",
+  "unwrap_json_string_args": true,
+  "prompt_wrapper_tag": "USER_REQUEST",
   "event_map": {
     "PreToolUse": "PreTool",
     "PreInvocation": "PrePrompt",
@@ -40,12 +42,7 @@
       }
     },
     "edit_file": {
-      "target": "Edit",
-      "args": {
-        "file_path": "Path",
-        "old_string": "Target",
-        "new_string": "Replacement"
-      }
+      "mode": "edit_file"
     },
     "read_resource": {
       "target": "Read",

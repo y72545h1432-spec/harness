@@ -5,6 +5,10 @@ Responsibility:
 ## Events and drivers (`events.py`)
 - One contract for the events of every runtime. Each runtime is a declarative driver (`adapters/drivers/*.json`); the code has
   no branches per agent. `trust_tier` comes from the channel and is never taken from the payload.
+- `tool_input` accepts either a dict or a JSON-encoded object string. A driver may declare `unwrap_json_string_args: true` to
+  unwrap JSON-double-quoted string arguments, `prompt_wrapper_tag` to extract the inner prompt from XML tags such as
+  `<USER_REQUEST>...</USER_REQUEST>`, and `mode: "edit_file"` to normalize both single `Target`/`Replacement` edits and batch
+  `Edits` arrays into `old_string`/`new_string`.
 - `autoload_rel_home` of a driver lists what that runtime loads by itself as instructions from the home (`folder/`, a file or
   `*`). A new destination under `rules/` adds its folder there.
 
