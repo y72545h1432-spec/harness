@@ -2655,12 +2655,20 @@ def make_permissions_guard(
         if not candidate.is_absolute() and event.cwd:
             candidate = Path(event.cwd) / candidate
         try:
-            candidate.resolve().relative_to(resolved_repo)
+            resolved_candidate = candidate.resolve()
+        except OSError:
+            return GuardDecision(
+                "permissions_guard",
+                DecisionKind.DENY,
+                "Could not resolve target path; denied fail-closed outside repository.",
+            )
+        try:
+            resolved_candidate.relative_to(resolved_repo)
             return GuardDecision("permissions_guard", DecisionKind.ALLOW)
         except ValueError:
             pass
 
-        if _is_temp_path_for_repo(str(candidate), resolved_repo) or _is_claude_own_file(candidate):
+        if _is_temp_path_for_repo(str(resolved_candidate), resolved_repo) or _is_claude_own_file(resolved_candidate):
             return GuardDecision("permissions_guard", DecisionKind.ALLOW)
         if not compiled_permissions_path.is_file():
             return GuardDecision(
@@ -2684,7 +2692,7 @@ def make_permissions_guard(
         scope = perms.get("perm.write_scope") or {}
         if scope.get("outside_repo", "allow") != "deny":
             return GuardDecision("permissions_guard", DecisionKind.ALLOW)
-        if _in_named_exception(candidate, scope.get("outside_repo_allow")):
+        if _in_named_exception(resolved_candidate, scope.get("outside_repo_allow")):
             return GuardDecision("permissions_guard", DecisionKind.ALLOW)
         return GuardDecision(
             "permissions_guard",
