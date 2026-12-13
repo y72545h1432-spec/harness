@@ -46,6 +46,11 @@ python -X utf8 -m harness privacy scan --dir knowledge --generic
 ```
 
 - Write the test first, and do not weaken an existing one to get to green.
+- A new command, skill or layer goes in `CAPABILITIES.md`: run `python -X utf8 -m harness knowledge capabilities` and commit
+  the page. A test fails while it is out of date.
+- A file with a translation next to it (`README.md` and `README.es.md`) changes together with it, in the same pull request:
+  update the text of the translation, then run `python -X utf8 -m harness knowledge translations --stamp README.es.md`.
+  A test fails while a translation is behind its source.
 - `privacy scan` prints where a value is, never the value. In examples and tests use the documentation markers:
   `C:\Users\<user>`, `/home/you`, `someone@example.com`. A binary or a file over 2 MB needs a line in `.privacy-allow` once a
   person has reviewed it: the scan prints that line, and a new version of the file needs a new one.

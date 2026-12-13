@@ -146,6 +146,41 @@ def _cmd_knowledge_guards(check: bool) -> int:
     return 1 if extra else 0
 
 
+def _cmd_knowledge_translations(stamp_path: str | None) -> int:
+    from harness.observability import translations
+
+    code_root = resolve_paths().code_root
+    if stamp_path:
+        try:
+            print(translations.stamp(Path(stamp_path).resolve()))
+        except ValueError as exc:
+            print(f"knowledge translations: {exc}")
+            return 1
+        return 0
+    found = translations.problems(code_root)
+    for line in found:
+        print(line)
+    if found:
+        return 1
+    print(f"knowledge translations: {len(translations.translations(code_root))} up to date")
+    return 0
+
+
+def _cmd_knowledge_capabilities(check: bool) -> int:
+    from harness.observability import capabilities
+
+    code_root = resolve_paths().code_root
+    parser, _sub = build_parser()
+    if check:
+        if capabilities.stale(code_root, parser):
+            print("knowledge capabilities: CAPABILITIES.md is out of date; run `harness knowledge capabilities`")
+            return 1
+        print("knowledge capabilities: CAPABILITIES.md is up to date")
+        return 0
+    print("wrote CAPABILITIES.md" if capabilities.write(code_root, parser) else "knowledge capabilities: no changes")
+    return 0
+
+
 def _cmd_knowledge_evidence(check: bool) -> int:
     from harness.observability import knowledge_guards
 
@@ -1385,7 +1420,8 @@ def _positive_int(text: str) -> int:
     return value
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> tuple[argparse.ArgumentParser, argparse._SubParsersAction]:
+    """The parser of the core commands, without plugins. `knowledge capabilities` reads it to list them all."""
     parser = argparse.ArgumentParser(prog="harness", description="Harness v2 CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -1425,6 +1461,11 @@ def main(argv: list[str] | None = None) -> int:
     know_guards.add_argument("--check", action="store_true", help="Write nothing; exit 1 if a page is out of date")
     know_ev = know_sub.add_parser("evidence", help="Write knowledge/EVIDENCE.md summary table of all core guards")
     know_ev.add_argument("--check", action="store_true", help="Write nothing; exit 1 if EVIDENCE.md is out of date")
+    know_cap = know_sub.add_parser("capabilities", help="Write CAPABILITIES.md: every command, skill, guard and layer")
+    know_cap.add_argument("--check", action="store_true", help="Write nothing; exit 1 if CAPABILITIES.md is out of date")
+    know_tr = know_sub.add_parser("translations", help="Check that every <name>.<lang>.md is up to date with its source")
+    know_tr.add_argument("--stamp", default=None, metavar="TRANSLATION",
+                         help="After updating a translation, write the hash of its source in its first line")
     know_new = know_sub.add_parser("new", help="Scaffold a new lintable knowledge piece from TEMPLATE.md")
     know_new.add_argument("kind", choices=("lesson", "research", "benchmark"))
     know_new.add_argument("slug", help="Lowercase hyphenated filename slug (e.g. windows-path-quoting)")
@@ -1650,6 +1691,12 @@ def main(argv: list[str] | None = None) -> int:
     cnt_src.add_argument("--limit", type=int, default=5)
     cnt_src.add_argument("--json", action="store_true")
 
+    return parser, sub
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser, sub = build_parser()
+
     # Un subcomando del núcleo (`hook`, `doctor`...) no carga plugins: solo lo que no es del núcleo puede venir de uno.
     first = next(iter(sys.argv[1:] if argv is None else argv), None)
     if first not in sub.choices:
@@ -1678,6 +1725,10 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_knowledge_lint(args.root)
     if args.command == "knowledge" and args.knowledge_cmd == "guards":
         return _cmd_knowledge_guards(args.check)
+    if args.command == "knowledge" and args.knowledge_cmd == "translations":
+        return _cmd_knowledge_translations(args.stamp)
+    if args.command == "knowledge" and args.knowledge_cmd == "capabilities":
+        return _cmd_knowledge_capabilities(args.check)
     if args.command == "knowledge" and args.knowledge_cmd == "evidence":
         return _cmd_knowledge_evidence(args.check)
     if args.command == "knowledge" and args.knowledge_cmd == "new":

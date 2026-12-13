@@ -1,5 +1,7 @@
 # Harness
 
+Also in Spanish: [README.es.md](README.es.md).
+
 ## Vision
 
 A harness anyone can install and use, where the line between an expert at building harnesses and someone just starting
@@ -24,6 +26,11 @@ Claude Code gets all four parts. For Antigravity there is a driver and a hook te
 rules file: its hooks are not installed, so **the guards do not run there** until you set the hooks up yourself.
 
 Why each guard exists, and what it costs, is measured in `knowledge/guards/sim.jsonl`.
+
+Those four parts are only the start. [CAPABILITIES.md](CAPABILITIES.md) lists everything the harness does, generated
+from the code so that nothing is left out: every command (memory shared between sessions, false-positive tracking, usage
+reports, privacy scan, pull request review, branch protection, an MCP server and more), every skill, every guard with
+its measured card and what each layer is responsible for.
 
 ## Install
 
