@@ -63,7 +63,7 @@ The agent cannot fix this. Do it yourself, from your own terminal:
 
 | Profile | For | What it adds |
 | --- | --- | --- |
-| `general` (default) | Any kind of work | The protections that are always on, checks for evidence, weakened tests, unknown packages and truncated code, five skills and a few short rules |
+| `general` (default) | Any kind of work | The protections that are always on, checks for evidence, weakened tests, unknown packages and truncated code, seven skills and a few short rules |
 | `projects` | Long-running projects with several sessions or agents | Everything in `general`, plus rules for commits, branches, handoffs and briefs, a reminder to break down large requests, a guard that keeps one skill from citing another and the `orchestrate-lead-session` skill |
 
 `knowledge/profiles.md` lists every piece, its profile and the reason. To choose the second one:

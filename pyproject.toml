@@ -9,14 +9,17 @@ description = "Clean 7-layer ETCLOVG + ModularRSI agent harness"
 requires-python = ">=3.12"
 dependencies = []
 
+[project.scripts]
+harness = "harness.__main__:main"
+
 [project.optional-dependencies]
-# pytest-dev, MIT; revisado el 2026-12-02 (sin .pth; solo pide execnet). Suite en paralelo: pytest -n 4
+# pytest-dev, MIT; reviewed 2026-12-02 (no .pth; only depends on execnet). Parallel suite: pytest -n 4
 dev = ["pytest-xdist==3.8.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
-markers = ["slow: >= 1 s en serie (tests/slow_tests.txt); dia a dia: pytest -m \"not slow\" -n 4"]
+markers = ["slow: >= 1 s serial (tests/slow_tests.txt); day-to-day: pytest -m \"not slow\" -n 4"]
 
 [tool.setuptools.packages.find]
 include = ["harness*"]

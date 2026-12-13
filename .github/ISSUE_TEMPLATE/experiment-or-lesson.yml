@@ -1,0 +1,31 @@
+name: New finding, lesson, or negative result
+description: Propose a new measured lesson, experiment, or negative result for knowledge/.
+labels: ["knowledge"]
+body:
+  - type: input
+    id: question
+    attributes:
+      label: Measurable question
+      placeholder: e.g. Does X reduce false positives on Y without increasing p90 latency?
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and reproduction command
+      description: How can someone else repeat this test?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result (including what did not work)
+      description: Negative results are welcome and save others the same dead end.
+    validations:
+      required: true
+  - type: textarea
+    id: falsify
+    attributes:
+      label: What would falsify this claim?
+    validations:
+      required: true

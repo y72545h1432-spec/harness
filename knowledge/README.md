@@ -12,11 +12,13 @@ from this page.
 | Folder | What is in it |
 | --- | --- |
 | [Guards](guards/README.md) | One page per guard of the core: what it protects, why it exists, what it stops and what it lets through on purpose, its p90 time and false positives, and when it retires. Generated from the SIM cards in `guards/sim.jsonl`. |
+| [Evidence](EVIDENCE.md) | Living summary table of all core guards, bank case counts, p90 latency, false-positive rates and reproduction commands. |
 | [Lessons](lessons/README.md) | Mistakes that are expensive for anyone who works with a coding agent: when a green result proves nothing, the hard limits of Windows and git, each with its evidence. |
 | [Benchmarks](benchmarks/README.md) | The method and the task bank used to measure the harness, and the aggregated reports: what each one measures, with which model, and what cannot be concluded from it. |
 | [Research](research/README.md) | Reports on how others solve a problem and which methods hold up. Empty in the first release; they arrive in the first batch. |
 | [Profiles](profiles.md) | Which guards, decisions and skills run in the `general` profile and which only in `projects`, and why. |
-| [Template](TEMPLATE.md) | The shape every new piece follows, with a filled example. |
+| [Open questions](OPEN_QUESTIONS.md) | Unresolved questions and falsification challenges where replications, counterexamples and negative results are welcome. |
+| [Template](TEMPLATE.md) | The shape every new piece follows, including reproduction steps, falsification criteria and a filled example. |
 
 ## How to contribute
 

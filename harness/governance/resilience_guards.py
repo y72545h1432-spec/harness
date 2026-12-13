@@ -139,6 +139,16 @@ def placeholder_truncation_guard(event: HarnessEvent) -> GuardDecision:
     if event.tool_name == "Edit":
         new_text = str(ti.get("new_string") or "")
         old_text = str(ti.get("old_string") or "")
+    elif event.tool_name == "MultiEdit":
+        edits = ti.get("edits")
+        new_parts, old_parts = [], []
+        if isinstance(edits, list):
+            for item in edits:
+                if isinstance(item, dict):
+                    new_parts.append(str(item.get("new_string") or ""))
+                    old_parts.append(str(item.get("old_string") or ""))
+        new_text = "\n".join(new_parts)
+        old_text = "\n".join(old_parts)
     else:
         new_text = str(ti.get("content") or "")
         old_text = ""

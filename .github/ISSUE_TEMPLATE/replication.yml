@@ -1,0 +1,42 @@
+name: Replication or refutation
+description: Report a replication, failed replication, or refutation of a finding in knowledge/.
+labels: ["replication", "knowledge"]
+body:
+  - type: input
+    id: piece
+    attributes:
+      label: Knowledge page or guard card
+      placeholder: e.g. knowledge/guards/heredoc_guard.md or knowledge/lessons/...
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - replicated
+        - failed to replicate
+        - refuted
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Setup (OS, Python, agent/model, harness commit)
+      placeholder: e.g. Ubuntu 24.04, Python 3.12, Claude Code, commit abc1234
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Exact commands run
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Measured numbers and observations
+      description: Include units, sample sizes, and any differences from the published result.
+    validations:
+      required: true

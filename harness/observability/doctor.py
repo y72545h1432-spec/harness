@@ -69,16 +69,38 @@ def _check_layers_present(code_root: Path) -> CheckResult:
 def _imported_harness_layers(py_file: Path) -> list[str]:
     tree = ast.parse(py_file.read_text(encoding="utf-8"), filename=str(py_file))
     targets: list[str] = []
+    # Determine current package parts under `harness` for resolving relative imports.
+    pkg_parts: list[str] = []
+    parts_path = list(py_file.resolve().parts)
+    if "harness" in parts_path:
+        idx = len(parts_path) - 1 - parts_path[::-1].index("harness")
+        rel = parts_path[idx:-1]  # e.g. ["harness", "execution"]
+        pkg_parts = list(rel)
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
                 parts = alias.name.split(".")
                 if len(parts) >= 2 and parts[0] == "harness":
                     targets.append(parts[1])
-        elif isinstance(node, ast.ImportFrom) and node.module:
-            parts = node.module.split(".")
-            if len(parts) >= 2 and parts[0] == "harness":
-                targets.append(parts[1])
+        elif isinstance(node, ast.ImportFrom):
+            if node.level and pkg_parts:
+                up = node.level - 1
+                base = pkg_parts[: len(pkg_parts) - up] if up <= len(pkg_parts) else []
+                mod_parts = base + (node.module.split(".") if node.module else [])
+                if len(mod_parts) >= 2 and mod_parts[0] == "harness":
+                    targets.append(mod_parts[1])
+                elif mod_parts == ["harness"]:
+                    for alias in node.names:
+                        if alias.name in LAYERS:
+                            targets.append(alias.name)
+            elif node.module:
+                parts = node.module.split(".")
+                if len(parts) >= 2 and parts[0] == "harness":
+                    targets.append(parts[1])
+                elif parts == ["harness"]:
+                    for alias in node.names:
+                        if alias.name in LAYERS:
+                            targets.append(alias.name)
     return targets
 
 

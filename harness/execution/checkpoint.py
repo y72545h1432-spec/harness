@@ -21,6 +21,8 @@ def resolve_project_branch(cwd: str | Path) -> tuple[str, str]:
             ["git", "-C", str(base), "rev-parse", "--abbrev-ref", "HEAD"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=2,
             check=False,
         )

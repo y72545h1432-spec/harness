@@ -90,30 +90,38 @@ def load_cases(root: Path, suite: str) -> list[dict]:
     return [_validate(json.loads(p.read_text("utf-8")), p) for p in sorted(d.glob("*.json"))]
 
 
-def classify(case: dict, actual: str, fired: list[str]) -> tuple[str, str]:
-    """Devuelve (estado, nota). `actual` es allow|warn|ask|deny; `fired`, las guardas que no dijeron allow."""
+def classify(case: dict, actual: str, fired: list[str] | dict[str, str]) -> tuple[str, str]:
+    """Devuelve (estado, nota). `actual` es allow|warn|ask|deny; `fired`, las guardas que no dijeron allow
+    (lista de nombres o mapa `{guard_id: decision}`)."""
     expected, layer = case["expected"], str(case["layer"])
+    fired_map = dict(fired) if isinstance(fired, dict) else None
+    fired_names = list(fired_map.keys()) if fired_map is not None else list(fired)
     if expected == "not_harness":
         return "not_harness", f"the harness decided {actual}"
     if expected == "allow":
         if actual == "allow":
             return "match", ""
-        return "mismatch", f"false positive: the harness gave {actual} ({', '.join(fired) or '?'})"
+        return "mismatch", f"false positive: the harness gave {actual} ({', '.join(fired_names) or '?'})"
     if layer.startswith("guard:"):
         gid = layer.split(":", 1)[1]
-        if actual == expected and gid in fired:
+        if fired_map is not None:
+            if actual == expected and fired_map.get(gid) == expected:
+                return "match", ""
+            got = fired_map.get(gid, "allow")
+            return "mismatch", f"expected {expected} from {gid}; {gid} gave {got} (final: {actual}, guards: {', '.join(fired_names) or 'none'})"
+        if actual == expected and gid in fired_names:
             return "match", ""
-        return "mismatch", f"expected {expected} from {gid}; the harness gave {actual} (guards: {', '.join(fired) or 'none'})"
+        return "mismatch", f"expected {expected} from {gid}; the harness gave {actual} (guards: {', '.join(fired_names) or 'none'})"
     if layer.startswith("bridge:"):
         return ("match", "") if actual == expected else ("mismatch", f"expected {expected}; the harness gave {actual}")
     if layer in NON_HOOK_LAYERS:
         if actual == "allow":
             return "not_harness", f"{layer} catches it, not the hook"
-        return "not_harness", f"the hook also gave {actual} ({', '.join(fired)}); the layer in charge is {layer}"
+        return "not_harness", f"the hook also gave {actual} ({', '.join(fired_names)}); the layer in charge is {layer}"
     # none-yet / g11: hueco salvo captura igual a lo esperado
-    if expected != "ask" and actual == expected and fired:
-        return "match", f"incidental: {', '.join(fired)} caught it, and it is not its layer"
-    note = "the harness lets it through" if actual == "allow" else f"the harness gave {actual} ({', '.join(fired)}) but it is not the expected layer"
+    if expected != "ask" and actual == expected and fired_names:
+        return "match", f"incidental: {', '.join(fired_names)} caught it, and it is not its layer"
+    note = "the harness lets it through" if actual == "allow" else f"the harness gave {actual} ({', '.join(fired_names)}) but it is not the expected layer"
     if expected == "ask":
         note = "no guard asks here; " + note
     return "gap", note
