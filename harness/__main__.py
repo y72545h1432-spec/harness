@@ -166,6 +166,25 @@ def _cmd_knowledge_translations(stamp_path: str | None) -> int:
     return 0
 
 
+def _cmd_knowledge_install_guide(check: bool) -> int:
+    from harness.observability import install_guide
+
+    code_root = resolve_paths().code_root
+    found = install_guide.problems(code_root)
+    for problem in found:
+        print(f"knowledge install-guide: {problem}")
+    if found:
+        return 1
+    if check:
+        if install_guide.stale(code_root):
+            print("knowledge install-guide: INSTALL.md is out of date; run `harness knowledge install-guide`")
+            return 1
+        print("knowledge install-guide: INSTALL.md is up to date and every folder belongs to a part")
+        return 0
+    print("wrote INSTALL.md" if install_guide.write(code_root) else "knowledge install-guide: no changes")
+    return 0
+
+
 def _cmd_knowledge_capabilities(check: bool) -> int:
     from harness.observability import capabilities
 
@@ -1463,6 +1482,10 @@ def build_parser() -> tuple[argparse.ArgumentParser, argparse._SubParsersAction]
     know_ev.add_argument("--check", action="store_true", help="Write nothing; exit 1 if EVIDENCE.md is out of date")
     know_cap = know_sub.add_parser("capabilities", help="Write CAPABILITIES.md: every command, skill, guard and layer")
     know_cap.add_argument("--check", action="store_true", help="Write nothing; exit 1 if CAPABILITIES.md is out of date")
+    know_inst = know_sub.add_parser("install-guide", help="Write INSTALL.md from parts.json: the whole harness or "
+                                                          "only one part, with what each part brings along")
+    know_inst.add_argument("--check", action="store_true",
+                           help="Write nothing; exit 1 if INSTALL.md is out of date or a folder belongs to no part")
     know_tr = know_sub.add_parser("translations", help="Check that every <name>.<lang>.md is up to date with its source")
     know_tr.add_argument("--stamp", default=None, metavar="TRANSLATION",
                          help="After updating a translation, write the hash of its source in its first line")
@@ -1729,6 +1752,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_knowledge_translations(args.stamp)
     if args.command == "knowledge" and args.knowledge_cmd == "capabilities":
         return _cmd_knowledge_capabilities(args.check)
+    if args.command == "knowledge" and args.knowledge_cmd == "install-guide":
+        return _cmd_knowledge_install_guide(args.check)
     if args.command == "knowledge" and args.knowledge_cmd == "evidence":
         return _cmd_knowledge_evidence(args.check)
     if args.command == "knowledge" and args.knowledge_cmd == "new":

@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "about": "The parts of this harness that can be downloaded on their own. INSTALL.md is generated from this file by `python -X utf8 -m harness knowledge install-guide`; edit this file, not the guide. An agent that downloads one part should also take every folder its `brings` lists: that is what keeps a partial download from losing the reasons and the evidence behind the part.",
+  "repository": "<repository-url>",
+  "whole_only": {
+    ".github": "The CI and the templates for issues and pull requests. They only matter to someone who sends changes.",
+    "tests": "More than 4,000 tests of the core. They run against the whole package, so they come with the whole clone."
+  },
+  "parts": [
+    {
+      "id": "whole",
+      "title": "Everything, in Claude Code",
+      "for": "You use Claude Code and want the guards, the rules, the skills and `doctor` working together in every project.",
+      "needs": [
+        "."
+      ],
+      "brings": [],
+      "requires": [
+        "Windows (macOS and Linux are experimental)",
+        "Python 3.12 or later",
+        "git",
+        "Claude Code 2.1.295 or later"
+      ],
+      "steps": [
+        {
+          "do": "In the clone, install the package, the hooks, the rules and the skills, then check them:",
+          "run": [
+            "py -m pip install -e .",
+            "py -X utf8 -m harness install",
+            "py -X utf8 -m harness doctor"
+          ]
+        },
+        {
+          "do": "For long projects with several sessions or agents, choose the second profile instead. It adds the team rules and the orchestration kit:",
+          "run": [
+            "py -X utf8 -m harness install --profile projects"
+          ]
+        }
+      ],
+      "check": "`doctor` ends with 0 failed.",
+      "notes": [
+        "Do not move or delete the clone while the harness is installed: the hooks run its code. README.md explains what to do if every tool is blocked.",
+        "In Antigravity, `install` only deploys the rules file. The hook template is `adapters/antigravity-hooks.json`, and the guards do not run there until you set those hooks up yourself."
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "Only the rules, for any agent",
+      "for": "Your agent is not Claude Code, or you want the short rules without the guards. The rules are plain text that any agent can read.",
+      "needs": [
+        "harness",
+        "policy"
+      ],
+      "brings": [
+        {
+          "path": "knowledge/lessons",
+          "why": "the measured mistakes behind several rules; `knowledge/profiles.md`, which comes with it, gives the reason for every rule"
+        }
+      ],
+      "requires": [
+        "Python 3.12 or later",
+        "git"
+      ],
+      "steps": [
+        {
+          "do": "In the folder, compile the rules. Nothing is installed: the package runs from the folder, and the last line shows where the file was written.",
+          "run": [
+            "py -X utf8 -m harness policy compile"
+          ]
+        },
+        {
+          "do": "Copy the compiled file to where your agent reads its instructions. In your home folder it applies to every project:",
+          "run": [
+            "Copy-Item \"$env:LOCALAPPDATA\\harness\\compiled\\AGENTS.md\" \"$HOME\\AGENTS.md\""
+          ]
+        }
+      ],
+      "check": "`py -X utf8 -m harness policy verify` ends with PASS.",
+      "notes": [
+        "Without the guards, nothing enforces these rules: the agent reads them and may still not follow them.",
+        "If the whole harness is installed on this machine, you already have the rules, and compiling here would replace the installed copy."
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Skills, one or all",
+      "for": "You want the agent to follow a tested method for recurring work: verifying a change, reviewing security, designing a large feature and more. CAPABILITIES.md describes each skill.",
+      "needs": [
+        "skills"
+      ],
+      "brings": [
+        {
+          "path": "knowledge/lessons",
+          "why": "the mistakes several skills are written to avoid, each with its evidence"
+        }
+      ],
+      "requires": [
+        "Claude Code, or any agent that reads a skill folder with a SKILL.md",
+        "Python 3.12 or later only for the scripts of optimize-system and recombine-parts, which use the standard library"
+      ],
+      "steps": [
+        {
+          "do": "Copy every skill into Claude Code's skills folder:",
+          "run": [
+            "New-Item -ItemType Directory -Force \"$HOME\\.claude\\skills\" | Out-Null",
+            "Get-ChildItem skills -Directory | Copy-Item -Destination \"$HOME\\.claude\\skills\" -Recurse -Force"
+          ]
+        },
+        {
+          "do": "Or copy only the one you want:",
+          "run": [
+            "Copy-Item skills\\verify-change \"$HOME\\.claude\\skills\" -Recurse -Force"
+          ]
+        }
+      ],
+      "check": "`~/.claude/skills/<name>/SKILL.md` exists for each skill you copied. Claude Code picks it up in the next session.",
+      "notes": [
+        "Each skill's `trigger-set.md` says when it should load and when it should not.",
+        "`orchestrate-lead-session` works best with its kit: see the orchestration part.",
+        "`harness uninstall` does not remove skills you copied by hand."
+      ]
+    },
+    {
+      "id": "orchestration",
+      "title": "One lead session that delegates",
+      "for": "You work from one lead session and want to hand planning, building and checking to sub-agents and parallel worktrees without filling its context.",
+      "needs": [
+        "skills/orchestrate-lead-session",
+        "adapters/agents"
+      ],
+      "brings": [
+        {
+          "path": "docs/guides",
+          "why": "the long version of the skill: where each request goes, how many sub-agents by size, and the five steps"
+        },
+        {
+          "path": "docs/review",
+          "why": "the brief the harness gives an isolated reviewer of a pull request, a worked example of briefing another agent"
+        }
+      ],
+      "requires": [
+        "Claude Code"
+      ],
+      "steps": [
+        {
+          "do": "Copy the skill and the definition of the worktree worker:",
+          "run": [
+            "New-Item -ItemType Directory -Force \"$HOME\\.claude\\skills\", \"$HOME\\.claude\\agents\" | Out-Null",
+            "Copy-Item skills\\orchestrate-lead-session \"$HOME\\.claude\\skills\" -Recurse -Force",
+            "Copy-Item adapters\\agents\\worker-worktree.md \"$HOME\\.claude\\agents\" -Force"
+          ]
+        }
+      ],
+      "check": "`~/.claude/skills/orchestrate-lead-session/SKILL.md` and `~/.claude/agents/worker-worktree.md` exist.",
+      "notes": [
+        "With the whole harness, this kit comes in the `projects` profile, together with the team rules it relies on."
+      ]
+    },
+    {
+      "id": "guard-ideas",
+      "title": "Guards for your own harness",
+      "for": "You build your own harness and want to know which guards are worth having, what each one stops, what it lets through on purpose, what it costs, and the cases to test yours against.",
+      "needs": [
+        "knowledge/guards",
+        "benchmarks"
+      ],
+      "brings": [
+        {
+          "path": "harness/governance",
+          "why": "the code of the guards, to read; it runs only together with the rest of the package"
+        }
+      ],
+      "requires": [
+        "Nothing to read it",
+        "Python 3.12 or later and the whole clone only to run the cases against these guards"
+      ],
+      "steps": [
+        {
+          "do": "Start at `knowledge/guards/README.md`. Each guard has a page with why it exists, what it stops, what it lets through on purpose, its time and its false positives. `knowledge/EVIDENCE.md`, which comes with it, sums them up in one table."
+        },
+        {
+          "do": "Test your own guard with the cases in `benchmarks/fp_bank`: `must_stop/` holds actions a guard has to deny, ask about or warn about, and `ambiguous/` holds close but legitimate actions it has to let through. Each case is a hook event as Claude Code sends it, with the expected answer written before it was run. `benchmarks/conformance` adds known gaps, recorded as gaps."
+        },
+        {
+          "do": "With the whole clone, run the same cases against these guards:",
+          "run": [
+            "py -X utf8 -m harness sim measure",
+            "py -X utf8 -m harness conformance run"
+          ]
+        }
+      ],
+      "check": "",
+      "notes": [
+        "`sim measure` also writes the times it measures into the cards in `knowledge/guards/sim.jsonl`; `conformance run` writes nothing."
+      ]
+    },
+    {
+      "id": "knowledge",
+      "title": "Lessons and measurements",
+      "for": "You want what was learned and measured, with nothing to install: when a green result proves nothing, the limits of Windows and git, and how the harness was measured.",
+      "needs": [
+        "knowledge"
+      ],
+      "brings": [],
+      "requires": [
+        "Nothing"
+      ],
+      "steps": [
+        {
+          "do": "Start at `knowledge/README.md`: every file is at most two links from it."
+        }
+      ],
+      "check": "",
+      "notes": [
+        "`knowledge/OPEN_QUESTIONS.md` lists what is still unresolved. Replications, counterexamples and negative results are welcome."
+      ]
+    },
+    {
+      "id": "contribute",
+      "title": "Change the harness and send a pull request",
+      "for": "You want to fix something, add a guard, a skill or a lesson, and send it.",
+      "needs": [
+        "."
+      ],
+      "brings": [],
+      "requires": [
+        "Python 3.12 or later",
+        "git",
+        "a fork of the repository"
+      ],
+      "steps": [
+        {
+          "do": "Use the address of your fork in the clone. Then follow CONTRIBUTING.md to set up a throwaway state, and run the whole gate before you open the pull request:",
+          "run": [
+            "py -X utf8 -m harness dev gate"
+          ]
+        }
+      ],
+      "check": "the gate ends in green.",
+      "notes": []
+    }
+  ]
+}

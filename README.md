@@ -34,6 +34,9 @@ its measured card and what each layer is responsible for.
 
 ## Install
 
+This section installs everything. To take only one part, such as the rules for another agent, a skill or the ideas
+behind the guards, with the folders that should come with it, see [INSTALL.md](INSTALL.md).
+
 You need Windows, Python 3.12 or later, git and Claude Code 2.1.295 or later (older versions ignore the setting that
 blocks a tool when its hook fails, and `install` warns about it). macOS and Linux are experimental: expect rough edges.
 

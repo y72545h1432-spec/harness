@@ -1,4 +1,4 @@
-<!-- translation of README.md, sha256 4ec27f89f322de55fc44195e85983983887925cd0858305e9e101caa1cf0c07e -->
+<!-- translation of README.md, sha256 36b4552dde912ef140d658f30a16067ae0c0e8477bb26eff9945a603765af82d -->
 # Harness
 
 Versión en inglés: [README.md](README.md). Esta traducción se revisa con cada cambio: una prueba falla si el texto en
@@ -36,6 +36,9 @@ informes de uso, escaneo de privacidad, revisión de pull requests, protección 
 cada guarda con su ficha medida y de qué se encarga cada capa.
 
 ## Instalar
+
+Esta sección instala todo. Para llevarte solo una parte, como las reglas para otro agente, una skill o las ideas detrás de
+las guardias, con las carpetas que deben venir con ella, mira [INSTALL.es.md](INSTALL.es.md).
 
 Necesitas Windows, Python 3.12 o posterior, git y Claude Code 2.1.295 o posterior (las versiones anteriores ignoran el ajuste
 que bloquea una herramienta cuando su hook falla, e `install` avisa de ello). macOS y Linux son experimentales: espera

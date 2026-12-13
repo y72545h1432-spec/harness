@@ -7,7 +7,7 @@ Everything the core offers, in one page. Generated from the code: do not edit by
 
 - **18 guards** that run on the agent's hooks, each with its measured card: [knowledge/EVIDENCE.md](knowledge/EVIDENCE.md) and one page per guard in [knowledge/guards](knowledge/guards/README.md).
 - **8 skills** for recurring work (table below).
-- **65 commands and subcommands** (table below).
+- **66 commands and subcommands** (table below).
 - **7 layers**, each with a `SPEC.md` that says what it does and what it does not.
 - **15 lessons** with evidence in [knowledge/lessons](knowledge/lessons/README.md).
 
@@ -30,6 +30,7 @@ Run any of them as `python -X utf8 -m harness ...`; `--help` gives the options.
 | `harness knowledge guards` | Write one page per guard of the core in knowledge/guards/ from its SIM card, the guard registry and the false-positive bank |
 | `harness knowledge evidence` | Write knowledge/EVIDENCE.md summary table of all core guards |
 | `harness knowledge capabilities` | Write CAPABILITIES.md: every command, skill, guard and layer |
+| `harness knowledge install-guide` | Write INSTALL.md from parts.json: the whole harness or only one part, with what each part brings along |
 | `harness knowledge translations` | Check that every <name>.<lang>.md is up to date with its source |
 | `harness knowledge new` | Scaffold a new lintable knowledge piece from TEMPLATE.md |
 | `harness dev` | Contributor workflows with isolated throwaway state |
