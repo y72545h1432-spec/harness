@@ -27,7 +27,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 # Files of the root that are not knowledge pieces: they carry no `Method` or `Result`.
-_NOT_PIECES = {"TEMPLATE.md", "profiles.md"}
+_NOT_PIECES = {"TEMPLATE.md", "profiles.md", "OPEN_QUESTIONS.md"}
 _SECTIONS = ("Method", "Result")
 _HOPS = 2
 _CARDS = Path("guards") / "sim.jsonl"

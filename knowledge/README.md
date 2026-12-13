@@ -16,7 +16,8 @@ from this page.
 | [Benchmarks](benchmarks/README.md) | The method and the task bank used to measure the harness, and the aggregated reports: what each one measures, with which model, and what cannot be concluded from it. |
 | [Research](research/README.md) | Reports on how others solve a problem and which methods hold up. Empty in the first release; they arrive in the first batch. |
 | [Profiles](profiles.md) | Which guards, decisions and skills run in the `general` profile and which only in `projects`, and why. |
-| [Template](TEMPLATE.md) | The shape every new piece follows, with a filled example. |
+| [Open questions](OPEN_QUESTIONS.md) | Unresolved questions and falsification challenges where replications, counterexamples and negative results are welcome. |
+| [Template](TEMPLATE.md) | The shape every new piece follows, including reproduction steps, falsification criteria and a filled example. |
 
 ## How to contribute
 

@@ -1,0 +1,37 @@
+name: Bypass or miss (guard challenge)
+description: Submit a reproducible counterexample that evades a guard or breaks an assumption.
+labels: ["challenge", "guards"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If you found a real security vulnerability in a production credential check, please check `SECURITY.md` before posting publicly.
+  - type: input
+    id: guard
+    attributes:
+      label: Target guard or rule
+      placeholder: e.g. permissions_guard, aux_hooks, package_install_guard
+    validations:
+      required: true
+  - type: textarea
+    id: counterexample
+    attributes:
+      label: Minimal reproducible counterexample
+      description: Exact tool call, command, or test snippet (with fake/placeholder paths and tokens only).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed vs expected decision
+      placeholder: Observed ALLOW; expected DENY because...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS, Python version, and commit
+      placeholder: e.g. Windows 11, Python 3.12.7, commit abc1234
+    validations:
+      required: true

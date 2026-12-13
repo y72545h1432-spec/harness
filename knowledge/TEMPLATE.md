@@ -21,6 +21,8 @@ Before opening the pull request:
 
 # <The question, as a short title>
 
+- **Status:** `proposed` | `confirmed` | `replicated` | `challenged` | `refuted` | `superseded` (if superseded, link to the replacement)
+
 <One or two sentences: what you wanted to know and why it matters to someone who works with a coding agent.>
 
 ## Question
@@ -44,6 +46,12 @@ wrote down before running (a prediction with a figure, if you had one).>
 <Where the data is, or how to produce it again: a command, a script in the repository, a public dataset with its link.
 Raw transcripts and session logs stay out; aggregated figures go in.>
 
+## How to reproduce
+
+<Exact command(s) a reader can run on a clean clone to repeat the measurement or check the counterexample. If the raw
+corpus is private, state `Reproducibility: private-data-only` and point to the synthetic reproduction cases in
+`benchmarks/fp_bank/` or `tests/`.>
+
 ## Result
 
 <The figures, with their unit and the count they come from: "7 of 10 tasks", "p90 0.4 ms over 203 events". Say whether
@@ -53,10 +61,21 @@ the prediction held.>
 
 <Approaches that failed, with the figure or the observation. Write "nothing to report" only if nothing failed.>
 
+## What would falsify this
+
+<The concrete observation, false-positive rate, latency regression, or counterexample that would disprove this claim or
+justify retiring the guard.>
+
 ## Limits
 
 <What this does not show: the sample size, one machine, one model, what was not measured. What a reader must not
 conclude from it.>
+
+## Replications & challenges
+
+| Date | OS / Python | Agent / Model | Outcome (`replicated` / `failed` / `refuted`) | Reference |
+| --- | --- | --- | --- | --- |
+| YYYY-MM-DD | <OS, Python> | <agent, model> | `replicated` | <PR or commit> |
 
 ## Sources
 
