@@ -139,6 +139,7 @@ def measure_antigravity_tool_calls(
 
     latencies: list[float] = []
     denies = 0
+    asks = 0
     warns = 0
     reasons: Counter[str] = Counter()
     unmapped_seen: Counter[str] = Counter()
@@ -161,11 +162,14 @@ def measure_antigravity_tool_calls(
         if dec.decision is DecisionKind.DENY:
             denies += 1
             reasons[dec.reason.split("(", 1)[0].strip()[:60] or "deny"] += 1
+        elif dec.decision is DecisionKind.ASK:
+            asks += 1
+            reasons[dec.reason.split("(", 1)[0].strip()[:60] or "ask"] += 1
         elif dec.decision is DecisionKind.WARN:
             warns += 1
             reasons[dec.reason.split("(", 1)[0].strip()[:60] or "warn"] += 1
 
-    match_count = denies + warns
+    match_count = denies + asks + warns
     rate = round((match_count / n) * 100.0, 3) if n else 0.0
     return {
         "n_events": n,
@@ -173,6 +177,7 @@ def measure_antigravity_tool_calls(
         "p90_ms": _percentile(latencies, 90.0),
         "p99_ms": _percentile(latencies, 99.0),
         "deny_count": denies,
+        "ask_count": asks,
         "warn_count": warns,
         "match_count": match_count,
         "match_rate_pct": rate,
@@ -203,6 +208,7 @@ def measure_real_commands(
         for gid, fn in guards.items():
             latencies: list[float] = []
             denies = 0
+            asks = 0
             warns = 0
             reasons: Counter[str] = Counter()
             for cmd in cmds:
@@ -221,15 +227,20 @@ def measure_real_commands(
                     denies += 1
                     tag = dec.reason.split("(", 1)[0].strip()[:60] or "deny"
                     reasons[tag] += 1
+                elif dec.decision is DecisionKind.ASK:
+                    asks += 1
+                    tag = dec.reason.split("(", 1)[0].strip()[:60] or "ask"
+                    reasons[tag] += 1
                 elif dec.decision is DecisionKind.WARN:
                     warns += 1
-            match_count = denies + warns
+            match_count = denies + asks + warns
             rate = round((match_count / n) * 100.0, 3) if n else 0.0
             report_guards[gid] = {
                 "p50_ms": round(statistics.median(latencies), 4) if latencies else 0.0,
                 "p90_ms": _percentile(latencies, 90.0),
                 "p99_ms": _percentile(latencies, 99.0),
                 "deny_count": denies,
+                "ask_count": asks,
                 "warn_count": warns,
                 "match_count": match_count,
                 "match_rate_pct": rate,

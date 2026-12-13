@@ -31,18 +31,36 @@ class SkillsAuditReport:
 def _parse_skill_frontmatter(skill_md: Path) -> tuple[str, str, int]:
     raw = skill_md.read_text(encoding="utf-8")
     lines = raw.splitlines()
-    if not raw.startswith("---"):
+    if not lines or lines[0].strip() != "---":
         return "", "", len(lines)
-    parts = raw.split("---", 2)
-    if len(parts) < 3:
+    end_idx = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
+    if end_idx is None:
         return "", "", len(lines)
+    fm_lines = lines[1:end_idx]
     meta: dict[str, str] = {}
-    for line in parts[1].splitlines():
-        if ":" not in line:
+    i = 0
+    while i < len(fm_lines):
+        line = fm_lines[i]
+        if ":" not in line or line[0].isspace():
+            i += 1
             continue
         k, v = line.split(":", 1)
-        meta[k.strip()] = v.strip().strip("\"'")
-    body_lines = len(parts[2].strip().splitlines())
+        key = k.strip()
+        val = v.strip()
+        if val in (">", ">-", "|", "|-"):
+            block: list[str] = []
+            i += 1
+            while i < len(fm_lines) and (not fm_lines[i].strip() or fm_lines[i][0].isspace()):
+                if fm_lines[i].strip():
+                    block.append(fm_lines[i].strip())
+                i += 1
+            sep = "\n" if val.startswith("|") else " "
+            meta[key] = sep.join(block)
+            continue
+        meta[key] = val.strip("\"'")
+        i += 1
+    body_text = "\n".join(lines[end_idx + 1 :]).strip()
+    body_lines = len(body_text.splitlines()) if body_text else 0
     return meta.get("name", ""), meta.get("description", ""), body_lines
 
 
