@@ -11,9 +11,13 @@ and what it lets through on purpose). What it protects comes from the guard's ro
 from __future__ import annotations
 
 import json
+import platform
+import re
+import sys
 import tempfile
 from collections.abc import Iterable
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 _EVENTS = {"PreTool": "before a tool runs", "PostTool": "after a tool runs", "PrePrompt": "when a prompt is sent"}
@@ -245,3 +249,151 @@ def write(code_root: Path, guards: Iterable[GuardInfo] | None = None) -> list[st
             p.write_text(text, encoding="utf-8", newline="\n")
             changed.append(name)
     return sorted(changed)
+
+
+def render_evidence_table(code_root: Path, guards: Iterable[GuardInfo] | None = None) -> str:
+    """Living evidence summary (`knowledge/EVIDENCE.md`) generated from core guards, `sim.jsonl`, and `fp_bank`."""
+    code_root = Path(code_root)
+    infos = sorted(guards if guards is not None else core_guard_info(), key=lambda g: (g.sim_id, g.id))
+    cards = _cards(code_root / "knowledge" / "guards" / "sim.jsonl")
+    bank = _bank(code_root / "benchmarks" / "fp_bank")
+    lines = [
+        "# Evidence",
+        "",
+        "Measured summary of every guard in the core. Generated from `knowledge/guards/sim.jsonl`, the guard registry,",
+        "and `benchmarks/fp_bank/` — do not edit by hand; regenerate with `harness knowledge evidence`.",
+        "",
+        "| Guard | SIM | Profile | Events | Bank (stop / pass) | p90 | FP rate |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for g in infos:
+        card = cards.get(g.id, {})
+        b = bank.get(g.id, {"stop": [], "pass": []})
+        events = ", ".join(g.events)
+        bank_cell = f"{len(b.get('stop', []))} / {len(b.get('pass', []))}"
+        fp_cell = f"{_pct(card.get('fp_rate'))} ({card.get('fp_reviewed', '?')})"
+        lines.append(
+            f"| [`{g.id}`](guards/{g.id}.md) | {g.sim_id} | {_profile_cell(g)} | {events} | {bank_cell} "
+            f"| {_ms(card.get('p90_ms'))} | {fp_cell} |"
+        )
+    lines += [
+        "",
+        "## How to reproduce or challenge",
+        "",
+        "```powershell",
+        "python -X utf8 -m harness sim measure",
+        "python -X utf8 -m harness conformance run",
+        "python -X utf8 -m harness knowledge guards --check",
+        "python -X utf8 -m harness knowledge evidence --check",
+        "```",
+        "",
+        "See [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) for open challenges and [`TEMPLATE.md`](TEMPLATE.md) for how",
+        "to submit a replication or refutation.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def write_evidence_table(code_root: Path, guards: Iterable[GuardInfo] | None = None) -> bool:
+    """Write `knowledge/EVIDENCE.md` if changed; return True if updated."""
+    path = Path(code_root) / "knowledge" / "EVIDENCE.md"
+    text = render_evidence_table(code_root, guards)
+    if path.is_file() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.write_text(text, encoding="utf-8", newline="\n")
+    return True
+
+
+_KINDS = {
+    "lesson": "lessons",
+    "research": "research",
+    "benchmark": "benchmarks/reports",
+}
+_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,80}$")
+
+
+def scaffold_piece(knowledge_root: Path, *, kind: str, slug: str, title: str | None = None) -> Path:
+    """Create a new lintable knowledge piece from `TEMPLATE.md` and link it in its folder's `README.md`."""
+    if kind not in _KINDS:
+        raise ValueError(f"unknown kind {kind!r}; choose from {', '.join(sorted(_KINDS))}")
+    if not _SLUG_RE.match(slug):
+        raise ValueError(f"invalid slug {slug!r}: use lowercase letters, digits and hyphens")
+    kroot = Path(knowledge_root)
+    folder = kroot / _KINDS[kind]
+    folder.mkdir(parents=True, exist_ok=True)
+    dest = folder / f"{slug}.md"
+    if dest.exists():
+        raise FileExistsError(f"{dest} already exists")
+
+    heading = (title or slug.replace("-", " ").capitalize()).strip()
+    sys_info = f"{platform.system()} {platform.release()}; Python {sys.version.split()[0]}"
+    today = date.today().isoformat()
+    body = "\n".join([
+        f"# {heading}",
+        "",
+        "- **Status:** `proposed`",
+        "",
+        "State what you wanted to know and why it matters to someone working with a coding agent.",
+        "",
+        "## Question",
+        "",
+        f"{heading}",
+        "",
+        "## Setup",
+        "",
+        "- **Agent and model:** <agent and model>",
+        "- **Harness version:** <commit or tag>",
+        f"- **System:** {sys_info}",
+        f"- **Date of the runs:** {today}",
+        "",
+        "## Method",
+        "",
+        "Describe inputs, runs, baseline comparison, and pre-registered prediction.",
+        "",
+        "## Data",
+        "",
+        "Point to scripts, `benchmarks/fp_bank/`, or public datasets (no raw private logs).",
+        "",
+        "## How to reproduce",
+        "",
+        "```powershell",
+        "python -X utf8 -m harness dev gate --no-pytest",
+        "```",
+        "",
+        "## Result",
+        "",
+        "Record measured numbers with units and sample counts.",
+        "",
+        "## What did not work",
+        "",
+        "Record failed attempts or negative results.",
+        "",
+        "## What would falsify this",
+        "",
+        "State the concrete observation or counterexample that would refute this finding.",
+        "",
+        "## Limits",
+        "",
+        "State sample size, machine/OS scope, and what must not be concluded.",
+        "",
+        "## Replications & challenges",
+        "",
+        "| Date | OS / Python | Agent / Model | Outcome | Reference |",
+        "| --- | --- | --- | --- | --- |",
+        f"| {today} | {sys_info} | <agent, model> | `proposed` | initial |",
+        "",
+        "## Sources",
+        "",
+        "- Add references here.",
+        "",
+    ])
+    dest.write_text(body, encoding="utf-8", newline="\n")
+
+    index = folder / "README.md"
+    if index.is_file():
+        existing = index.read_text(encoding="utf-8")
+        link = f"- [{heading}]({slug}.md)\n"
+        if f"({slug}.md)" not in existing:
+            sep = "" if not existing or existing.endswith("\n") else "\n"
+            index.write_text(existing + sep + link, encoding="utf-8", newline="\n")
+    return dest
