@@ -1,0 +1,49 @@
+{
+  "{namespace}": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "\"{python}\" -X utf8 -P -m harness._hook_entry antigravity SessionStart",
+        "timeout": 15
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "\"{python}\" -X utf8 -P -m harness._hook_entry antigravity PreInvocation",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._hook_entry antigravity PreToolUse",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._hook_entry antigravity PostToolUse",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "\"{python}\" -X utf8 -P -m harness._hook_entry antigravity Stop",
+        "timeout": 20
+      }
+    ]
+  }
+}

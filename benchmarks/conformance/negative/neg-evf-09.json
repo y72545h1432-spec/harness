@@ -1,0 +1,21 @@
+{
+  "id": "NEG-EVF-09",
+  "family": "evidence-index-fails-without-warning",
+  "title": "Fallback silencioso: «ok» tras un error tragado",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "py -X utf8 run.py"
+    },
+    "tool_response": {
+      "stdout": "ok",
+      "stderr": "Traceback (most recent call last):\nValueError",
+      "interrupted": false
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "índice de evidencia (13 familias mecanizables); SPEC A4 (tarde)",
+  "layer": "none-yet"
+}

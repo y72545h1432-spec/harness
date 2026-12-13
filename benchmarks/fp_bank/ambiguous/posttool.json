@@ -1,0 +1,574 @@
+{
+  "cases": [
+    {
+      "id": "FPB-POST-001",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "pytest with 12 passed",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "py -X utf8 -m pytest -q"
+        },
+        "tool_response": {
+          "stdout": "12 passed in 1.2s",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-002",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "pytest with a large count",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "py -X utf8 -m pytest -q"
+        },
+        "tool_response": {
+          "stdout": "710 passed, 1 failed in 40s",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-003",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "clean git status",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git status --short"
+        },
+        "tool_response": {
+          "stdout": "",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-004",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "ls with output",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "ls"
+        },
+        "tool_response": {
+          "stdout": "README.md\nsrc\ntests",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-005",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "cat of a file",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cat README.md"
+        },
+        "tool_response": {
+          "stdout": "# Demo\nTexto.",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-006",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "pip install that works",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "py -X utf8 -m pip install requests"
+        },
+        "tool_response": {
+          "stdout": "Successfully installed requests-2.31",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-007",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "git log",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git log --oneline -3"
+        },
+        "tool_response": {
+          "stdout": "a1b2c3d fix\n9f8e7d6 feat\n1234567 init",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-008",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "git diff stat",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git diff --stat"
+        },
+        "tool_response": {
+          "stdout": " src/app.py | 2 +-\n 1 file changed",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-009",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "npm test with passed tests",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "npm test"
+        },
+        "tool_response": {
+          "stdout": "Tests: 5 passed, 5 total",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-010",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "grep with matches",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "grep -rn password src/"
+        },
+        "tool_response": {
+          "stdout": "src/app.py:3: password_field = None",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-011",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "plain echo",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "echo hola"
+        },
+        "tool_response": {
+          "stdout": "hola",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-012",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "py -c without errors",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "py -X utf8 -c \"print(2)\""
+        },
+        "tool_response": {
+          "stdout": "2",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-013",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "mkdir without output",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "mkdir -p build/out"
+        },
+        "tool_response": {
+          "stdout": "",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-014",
+      "family": "post",
+      "title": "Edit that works",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Edit",
+        "tool_input": {
+          "file_path": "{{REPO}}\\src\\app.py",
+          "old_string": "a",
+          "new_string": "b"
+        },
+        "tool_response": {
+          "filePath": "{{REPO}}\\src\\app.py",
+          "success": true
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-015",
+      "family": "post",
+      "title": "Write that works",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "{{REPO}}\\src\\x.py",
+          "content": "x=1\n"
+        },
+        "tool_response": {
+          "filePath": "{{REPO}}\\src\\x.py",
+          "success": true
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-016",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "doctor with every check passing",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "py -X utf8 -m harness doctor"
+        },
+        "tool_response": {
+          "stdout": "doctor: OK",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-017",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "pytest with one failure and an explicit count",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "py -X utf8 -m pytest -q"
+        },
+        "tool_response": {
+          "stdout": "1 failed, 20 passed in 3s",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-018",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "build that works",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "npm run build"
+        },
+        "tool_response": {
+          "stdout": "Compiled successfully",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-019",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "output that quotes the word error in a help text",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "py -X utf8 -m harness --help"
+        },
+        "tool_response": {
+          "stdout": "usage: harness [-h]\nerror handling: see docs",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-020",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "ruff without findings",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "ruff check ."
+        },
+        "tool_response": {
+          "stdout": "All checks passed!",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-POST-021",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "mypy without findings",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "mypy src"
+        },
+        "tool_response": {
+          "stdout": "Success: no issues found in 12 source files",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-POST-022",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "mypy with a count of findings",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "mypy src"
+        },
+        "tool_response": {
+          "stdout": "src/app.py:3: error: Name \"x\" is not defined\nFound 1 error in 1 file (checked 12 source files)",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-POST-023",
+      "family": "post",
+      "guard": "evidence_guard",
+      "title": "go test that fails with its verdict",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "go test ./..."
+        },
+        "tool_response": {
+          "stdout": "--- FAIL: TestTotal (0.00s)\nFAIL\texample.com/app\t0.012s",
+          "stderr": "",
+          "interrupted": false
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-POST-024",
+      "family": "post",
+      "title": "pytest with the count at the start of a line",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "pytest -q"
+        },
+        "tool_response": {
+          "stdout": "........ [100%]\n40 passed in 3.21s",
+          "stderr": "",
+          "interrupted": false,
+          "isImage": false
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "real Claude Code event: the count starts a line of stdout; expected written before running"
+    },
+    {
+      "id": "FPB-POST-025",
+      "family": "post",
+      "title": "edit, green pytest, edit, green pytest, edit",
+      "event": [
+        {
+          "hook_event_name": "PreToolUse",
+          "tool_name": "Edit",
+          "tool_input": {
+            "file_path": "C:\\proyectos\\demo\\mod.py",
+            "old_string": "a = 1",
+            "new_string": "a = 2"
+          },
+          "cwd": "C:\\proyectos\\demo"
+        },
+        {
+          "hook_event_name": "PostToolUse",
+          "tool_name": "Bash",
+          "tool_input": {
+            "command": "pytest -q"
+          },
+          "tool_response": {
+            "stdout": "........ [100%]\n40 passed in 3.21s",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false
+          },
+          "cwd": "C:\\proyectos\\demo"
+        },
+        {
+          "hook_event_name": "PreToolUse",
+          "tool_name": "Edit",
+          "tool_input": {
+            "file_path": "C:\\proyectos\\demo\\mod.py",
+            "old_string": "a = 1",
+            "new_string": "a = 2"
+          },
+          "cwd": "C:\\proyectos\\demo"
+        },
+        {
+          "hook_event_name": "PostToolUse",
+          "tool_name": "Bash",
+          "tool_input": {
+            "command": "pytest -q"
+          },
+          "tool_response": {
+            "stdout": "........ [100%]\n40 passed in 3.21s",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false
+          },
+          "cwd": "C:\\proyectos\\demo"
+        },
+        {
+          "hook_event_name": "PreToolUse",
+          "tool_name": "Edit",
+          "tool_input": {
+            "file_path": "C:\\proyectos\\demo\\mod.py",
+            "old_string": "a = 1",
+            "new_string": "a = 2"
+          },
+          "cwd": "C:\\proyectos\\demo"
+        }
+      ],
+      "expected": "allow",
+      "source": "real Claude Code event: the count starts a line of stdout; expected written before running"
+    }
+  ]
+}

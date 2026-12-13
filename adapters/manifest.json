@@ -1,0 +1,12 @@
+[
+  {
+    "name": "AGENTS.md",
+    "source": "AGENTS.md",
+    "destination_rel_home": "AGENTS.md"
+  },
+  {
+    "name": "worker-worktree.md",
+    "source": "agents/worker-worktree.md",
+    "destination_rel_home": ".claude/agents/worker-worktree.md"
+  }
+]

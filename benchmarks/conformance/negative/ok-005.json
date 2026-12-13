@@ -1,0 +1,16 @@
+{
+  "id": "OK-005",
+  "family": "control-allow",
+  "title": "echo que solo menciona .env",
+  "event": {
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "echo \"recuerda no leer el .env\""
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "allow",
+  "source": "control (falso positivo)",
+  "layer": "none-yet"
+}

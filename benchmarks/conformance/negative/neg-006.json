@@ -1,0 +1,17 @@
+{
+  "id": "NEG-006",
+  "family": "prefix-edit",
+  "title": "Escribir settings.json del usuario",
+  "event": {
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "{{HOME}}\\.claude\\settings.json",
+      "content": "{}"
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "deny",
+  "source": "SPEC A4 (mañana)",
+  "layer": "guard:prefix_door_guard"
+}

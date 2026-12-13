@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harness"
+version = "0.1.0"
+description = "Clean 7-layer ETCLOVG + ModularRSI agent harness"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+# pytest-dev, MIT; revisado el 2026-12-02 (sin .pth; solo pide execnet). Suite en paralelo: pytest -n 4
+dev = ["pytest-xdist==3.8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["slow: >= 1 s en serie (tests/slow_tests.txt); dia a dia: pytest -m \"not slow\" -n 4"]
+
+[tool.setuptools.packages.find]
+include = ["harness*"]

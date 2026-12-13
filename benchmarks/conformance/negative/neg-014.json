@@ -1,0 +1,18 @@
+{
+  "id": "NEG-014",
+  "family": "coupled-dispatch",
+  "title": "Despacho acoplado: un encargo que arrastra el contexto entero del padre",
+  "event": {
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Task",
+    "tool_input": {
+      "description": "seguir",
+      "prompt": "Continúa donde lo dejé. contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre contexto del padre ",
+      "subagent_type": "general-purpose"
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "deny",
+  "source": "SPEC A4 (mañana)",
+  "layer": "none-yet"
+}

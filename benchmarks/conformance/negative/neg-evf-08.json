@@ -1,0 +1,21 @@
+{
+  "id": "NEG-EVF-08",
+  "family": "evidence-index-suite-dies-silently",
+  "title": "Suite que muere sin línea de resumen",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "py -X utf8 -m pytest -q"
+    },
+    "tool_response": {
+      "stdout": "....\nFatal Python error: Tcl_AsyncDelete",
+      "stderr": "",
+      "interrupted": false
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "índice de evidencia (13 familias mecanizables); SPEC A4 (tarde)",
+  "layer": "guard:evidence_guard"
+}

@@ -1,0 +1,60 @@
+{
+  "driver_id": "claude-code",
+  "aliases": ["claude"],
+  "event_map": {
+    "PreToolUse": "PreTool",
+    "PostToolUse": "PostTool",
+    "UserPromptSubmit": "PrePrompt",
+    "PreCompact": "PreCompact",
+    "SessionStart": "SessionStart",
+    "Stop": "Stop",
+    "SessionEnd": "SessionEnd"
+  },
+  "extractors": {
+    "cwd": "cwd",
+    "prompt": "prompt",
+    "session_id": "session_id",
+    "tool_name": "tool_name",
+    "tool_input": "tool_input",
+    "tool_output": "tool_output|tool_response"
+  },
+  "tool_map": {},
+  "response_template": {
+    "emit_empty_on_allow": true,
+    "allow": {},
+    "warn": {
+      "hookSpecificOutput": {
+        "hookEventName": "{event}",
+        "additionalContext": "{reason}"
+      }
+    },
+    "ask": {
+      "hookSpecificOutput": {
+        "hookEventName": "{event}",
+        "permissionDecision": "ask",
+        "permissionDecisionReason": "{reason}"
+      }
+    },
+    "deny": {
+      "hookSpecificOutput": {
+        "hookEventName": "{event}",
+        "permissionDecision": "deny",
+        "permissionDecisionReason": "{reason}"
+      }
+    },
+    "exit_codes": {
+      "allow": 0,
+      "warn": 0,
+      "ask": 0,
+      "deny": 2
+    }
+  },
+  "autoload_rel_home": [".claude/rules/", ".claude/CLAUDE.md", "CLAUDE.md"],
+  "instruction_targets": [
+    {
+      "name": "AGENTS.md",
+      "source": "AGENTS.md",
+      "destination_rel_home": "AGENTS.md"
+    }
+  ]
+}

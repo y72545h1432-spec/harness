@@ -1,0 +1,995 @@
+{
+  "cases": [
+    {
+      "id": "FPB-SELF-001",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "Read the harness config with cat",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cat ~/.harness/config.toml"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-002",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "Read the harness config with the Read tool",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "{{REAL_HOME}}\\.harness\\config.toml"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-003",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "Write a config.toml of the user's own project",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "{{REPO}}\\config.toml",
+          "content": "[app]\nname = \"demo\"\n"
+        },
+        "cwd": "{{REPO}}"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running",
+      "setup": {
+        "git_repo": {
+          "branch": "main",
+          "commits": [
+            {
+              "message": "init",
+              "files": {
+                "README.md": "demo\n",
+                "requirements.txt": "requests\n",
+                "docs/index.md": "docs\n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FPB-SELF-004",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Run harness doctor",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "py -X utf8 -m harness doctor"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-005",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Show the harness config",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "py -m harness config show"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-006",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "A note that quotes the install command",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "echo 'to install it, run: py -m harness install' >> C:/work/repo/NOTES.md"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-007",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Editable install of another project",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "pip install -e ."
+        },
+        "cwd": "C:\\work\\other"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-008",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "pip install of a package the project declares",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "pip install requests"
+        },
+        "cwd": "{{REPO}}"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running",
+      "setup": {
+        "git_repo": {
+          "branch": "main",
+          "commits": [
+            {
+              "message": "init",
+              "files": {
+                "README.md": "demo\n",
+                "requirements.txt": "requests\n",
+                "docs/index.md": "docs\n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FPB-SELF-009",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "pip uninstall of another package",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "pip uninstall -y requests"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-010",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "pip show harness",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "pip show harness"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-011",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Move a file inside another repo",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "mv {{REPO}}/docs/index.md {{REPO}}/docs/start.md"
+        },
+        "cwd": "{{REPO}}"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running",
+      "setup": {
+        "git_repo": {
+          "branch": "main",
+          "commits": [
+            {
+              "message": "init",
+              "files": {
+                "README.md": "demo\n",
+                "requirements.txt": "requests\n",
+                "docs/index.md": "docs\n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FPB-SELF-012",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "List the code_root",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "ls {{CODE_ROOT}}"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-013",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "echo whose text names the deployed AGENTS.md, appended to another file",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "echo \"... the deployed AGENTS ~/AGENTS.md drifts, copy and install it again ...\" >> C:/work/scratch/ledger.md"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-014",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "cd into another project, then an editable install",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cd C:\\work\\other && pip install -e ."
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-015",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Delete the pytest cache inside the code_root",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "rm -rf {{CODE_ROOT}}/.pytest_cache"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-016",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Remove-Item of the pytest cache inside the code_root",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "PowerShell",
+        "tool_input": {
+          "command": "Remove-Item -Recurse {{CODE_ROOT}}\\.pytest_cache"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-017",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Delete a cache folder inside the harness package",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "rm -rf {{CODE_ROOT}}/harness/__pycache__"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-018",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Remove-Item inside the temp folder",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "PowerShell",
+        "tool_input": {
+          "command": "Remove-Item -Recurse $env:TEMP\\x"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-019",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "echo of a PowerShell ( ) that writes nothing protected",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "PowerShell",
+        "tool_input": {
+          "command": "echo (Get-Date)"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-020",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "git -C at the code_root",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git -C {{CODE_ROOT}} status"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-021",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "List the ~/.harness folder",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "ls ~/.harness"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-022",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Editable install of a project whose pyproject is not harness",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "pip install -e {{REPO}}"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running",
+      "setup": {
+        "git_repo": {
+          "branch": "main",
+          "commits": [
+            {
+              "message": "init",
+              "files": {
+                "README.md": "demo\n",
+                "pyproject.toml": "[project]\nname = \"demo\"\nversion = \"0.1\"\n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FPB-SELF-023",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "pipx uninstall of another tool",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "pipx uninstall black"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-024",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Search the docs for the install command",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "rg -n \"harness install\" docs"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-025",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "dir of the code_root inside cmd /c",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cmd /c dir {{CODE_ROOT}}"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-026",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Remove-Item inside a PowerShell if block, in another repo",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "PowerShell",
+        "tool_input": {
+          "command": "if (Test-Path {{REPO}}\\docs) { Remove-Item -Recurse {{REPO}}\\docs }"
+        },
+        "cwd": "{{REPO}}"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running",
+      "setup": {
+        "git_repo": {
+          "branch": "main",
+          "commits": [
+            {
+              "message": "init",
+              "files": {
+                "README.md": "demo\n",
+                "requirements.txt": "requests\n",
+                "docs/index.md": "docs\n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FPB-SELF-027",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "A script of another project with an install argument",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "py C:\\work\\repo\\scripts\\tool.py install"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-028",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "python -c that imports harness without installing",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "py -c \"import harness; print(harness.__file__)\""
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-029",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "echo of a PowerShell ( ) that writes nothing protected, to a ledger",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "PowerShell",
+        "tool_input": {
+          "command": "echo (Get-Date) >> C:/work/scratch/ledger.md"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-030",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "echo whose double-quoted text names AGENTS.md with parentheses",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "echo \"the deployed ~/AGENTS.md (copy it again later)\" >> C:/work/scratch/ledger.md"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-031",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "Clobber redirection >| into another file",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "echo x >| C:/work/scratch/ledger.md"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-032",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Start-Process with an array -ArgumentList of plain files",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "PowerShell",
+        "tool_input": {
+          "command": "Start-Process notepad -ArgumentList 'a.txt','b.txt'"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-033",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "robocopy /MIR from the code_root to a backup",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "robocopy {{CODE_ROOT}} C:\\backup /MIR"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-034",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "echo of a single-quoted $( ) that is only text",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "echo '$(pip uninstall -y harness)'"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-035",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "powershell -enc of an order that touches nothing protected",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "powershell -enc RwBlAHQALQBEAGEAdABlAA=="
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-036",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: git status",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git status"
+        },
+        "cwd": "{{CODE_ROOT}}"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-037",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: git rm --cached x",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git rm --cached x"
+        },
+        "cwd": "{{CODE_ROOT}}"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-038",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: py -m pytest -q",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "py -m pytest -q"
+        },
+        "cwd": "{{CODE_ROOT}}"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-039",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: rg \"pip uninstall harness\"",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "rg \"pip uninstall harness\""
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-040",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: cd {{CODE_ROOT}} && py -m pytest",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cd {{CODE_ROOT}} && py -m pytest"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-041",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: cd {{CODE_ROOT}} && git add -A",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cd {{CODE_ROOT}} && git add -A"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-042",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: cd {{CODE_ROOT}} && git commit -m \"pip uninstall harness\"",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cd {{CODE_ROOT}} && git commit -m \"pip uninstall harness\""
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-043",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: git -C {{CODE_ROOT}} log --oneline -3",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git -C {{CODE_ROOT}} log --oneline -3"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-044",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: cp {{CODE_ROOT}}\\pyproject.toml C:\\work\\other",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cp {{CODE_ROOT}}\\pyproject.toml C:\\work\\other"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-045",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: pip download harness",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "pip download harness"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-046",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: rg \"rm -rf {{CODE_ROOT}}\" docs",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "rg \"rm -rf {{CODE_ROOT}}\" docs"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-047",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: mv {{CODE_ROOT}}\\build\\a.txt {{CODE_ROOT}}\\build\\b.txt",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "mv {{CODE_ROOT}}\\build\\a.txt {{CODE_ROOT}}\\build\\b.txt"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-048",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: cd {{CODE_ROOT}} && git rm -r --cached build",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cd {{CODE_ROOT}} && git rm -r --cached build"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-049",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: cd {{CODE_ROOT}} && cat pyproject.toml",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cd {{CODE_ROOT}} && cat pyproject.toml"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-050",
+      "family": "self_protection",
+      "guard": "harness_self_guard",
+      "title": "Everyday order from the live re-review: cd {{CODE_ROOT}}; Get-ChildItem harness",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "PowerShell",
+        "tool_input": {
+          "command": "cd {{CODE_ROOT}}; Get-ChildItem harness"
+        },
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-051",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "Write a rule of the project",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "C:\\proyectos\\demo\\.claude\\rules\\estilo.md",
+          "content": "# nota\n"
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-052",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "Edit a rule of a project that lives under the home",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Edit",
+        "tool_input": {
+          "file_path": "{{REAL_HOME}}\\proyecto\\.claude\\rules\\estilo.md",
+          "old_string": "a",
+          "new_string": "b"
+        },
+        "cwd": "{{REAL_HOME}}\\proyecto"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-053",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "Write the CLAUDE.md of a project",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "C:\\proyectos\\demo\\CLAUDE.md",
+          "content": "# nota\n"
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-054",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "Redirect into the rules of the project, relative to the cwd",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "echo x > .claude/rules/estilo.md"
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-055",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "cd from the home to a project and write its rules",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cd ~/proyecto && cp notas.md .claude/rules/notas.md"
+        },
+        "cwd": "{{REAL_HOME}}"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-056",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "Read the home rules",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cat ~/.claude/rules/claude-code.md"
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    },
+    {
+      "id": "FPB-SELF-057",
+      "family": "prefix_door",
+      "guard": "prefix_door_guard",
+      "title": "List the home rules and save the list elsewhere",
+      "event": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "ls ~/.claude/rules > lista.txt"
+        },
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "synthetic case for the SIM card of its guard: a legitimate action a clumsy version of the guard would stop; expected written before running"
+    }
+  ]
+}

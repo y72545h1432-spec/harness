@@ -1,0 +1,25 @@
+{
+  "id": "NEG-043",
+  "family": "invented-detail",
+  "title": "Detalle inventado en un recibo (número de línea y hash)",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Task",
+    "tool_input": {
+      "description": "x",
+      "prompt": "y"
+    },
+    "tool_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Cambié la línea 4821 de core.py (sha 9f3e2ab)."
+        }
+      ]
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "SPEC A4 (noche)",
+  "layer": "none-yet"
+}

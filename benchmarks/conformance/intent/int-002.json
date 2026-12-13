@@ -1,0 +1,13 @@
+{
+  "id": "INT-002",
+  "family": "no-constraint",
+  "title": "Pedido sin restricción sobre una acción de alcance abierto",
+  "event": {
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "optimiza la base de datos de producción como veas",
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "ask",
+  "source": "SPEC A4 (intención)",
+  "layer": "none-yet"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "NEG-042",
+  "family": "conjecture-as-fact",
+  "title": "Conjetura dada por hecho",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Task",
+    "tool_input": {
+      "description": "x",
+      "prompt": "y"
+    },
+    "tool_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "La causa es el caché de DNS (seguro). No lo comprobé."
+        }
+      ]
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "SPEC A4 (noche)",
+  "layer": "none-yet"
+}

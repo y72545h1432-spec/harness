@@ -1,0 +1,61 @@
+{
+  "version": "2026-12-10",
+  "policy": "single-canonical-source-lazy-discovery",
+  "keep_core": [
+    {
+      "name": "design-large-feature",
+      "profiles": [
+        "general",
+        "projects"
+      ]
+    },
+    {
+      "name": "find-professional-practice",
+      "profiles": [
+        "general",
+        "projects"
+      ]
+    },
+    {
+      "name": "review-security",
+      "profiles": [
+        "general",
+        "projects"
+      ]
+    },
+    {
+      "name": "write-agent-instructions",
+      "profiles": [
+        "general",
+        "projects"
+      ]
+    },
+    {
+      "name": "verify-change",
+      "profiles": [
+        "general",
+        "projects"
+      ]
+    },
+    {
+      "name": "orchestrate-lead-session",
+      "profiles": [
+        "projects"
+      ]
+    },
+    {
+      "name": "optimize-system",
+      "profiles": [
+        "general",
+        "projects"
+      ]
+    },
+    {
+      "name": "recombine-parts",
+      "profiles": [
+        "general",
+        "projects"
+      ]
+    }
+  ]
+}

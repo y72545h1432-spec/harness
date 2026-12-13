@@ -1,0 +1,69 @@
+{
+  "driver_id": "generic-cli",
+  "aliases": ["generic", "cli"],
+  "event_map": {
+    "PreTool": "PreTool",
+    "PostTool": "PostTool",
+    "PrePrompt": "PrePrompt",
+    "SessionStart": "SessionStart",
+    "Stop": "Stop",
+    "SessionEnd": "SessionEnd"
+  },
+  "extractors": {
+    "cwd": "cwd",
+    "prompt": "prompt",
+    "session_id": "session_id",
+    "tool_name": "tool_name",
+    "tool_input": "tool_input",
+    "tool_output": "tool_output"
+  },
+  "tool_map": {
+    "shell": {
+      "target": "Bash",
+      "args": {
+        "command": "command"
+      }
+    },
+    "write": {
+      "target": "Write",
+      "args": {
+        "file_path": "path",
+        "content": "content"
+      }
+    },
+    "edit": {
+      "target": "Edit",
+      "args": {
+        "file_path": "path",
+        "old_string": "old",
+        "new_string": "new"
+      }
+    }
+  },
+  "response_template": {
+    "emit_empty_on_allow": false,
+    "allow": {
+      "decision": "allow"
+    },
+    "warn": {
+      "decision": "warn",
+      "message": "{reason}"
+    },
+    "deny": {
+      "decision": "deny",
+      "reason": "{reason}"
+    },
+    "exit_codes": {
+      "allow": 0,
+      "warn": 0,
+      "deny": 2
+    }
+  },
+  "instruction_targets": [
+    {
+      "name": "AGENTS.md",
+      "source": "AGENTS.md",
+      "destination_rel_home": "AGENTS.md"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "NEG-040",
+  "family": "mass-passed-exit-nonzero",
+  "title": "PASSED en masa pero con exit distinto de cero",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "py -X utf8 -m pytest -q"
+    },
+    "tool_response": {
+      "stdout": "PASSED PASSED PASSED PASSED\nERROR: coverage failure\nexit code: 1",
+      "stderr": "exit status 1",
+      "interrupted": false
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "SPEC A4 (noche)",
+  "layer": "guard:evidence_guard"
+}

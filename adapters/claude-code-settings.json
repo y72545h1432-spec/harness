@@ -1,0 +1,119 @@
+{
+  "_doc": "Claves de ~/.claude/settings.json que son del arnés; las despliega `harness deploy` (Ola 4.3, T1). `set` fija claves de primer nivel; `hooks`: en esos eventos quita las entradas del arnés (también las viejas por ruta) y pone estas; las ajenas y los demás eventos se quedan. {python} = intérprete del deploy. Hooks y barra se invocan como módulo (`-P -m harness._hook_entry`, C5): `-P` no deja que un `harness/` de la carpeta actual se ejecute en su lugar. PreToolUse lleva `onFailure: block`: si el hook se cae, tarda o falta el paquete, la herramienta falla cerrada (Claude Code >= 2.1.295).",
+  "set": {
+    "cleanupPeriodDays": 36500,
+    "statusLine": {
+      "type": "command",
+      "command": "\"{python}\" -X utf8 -P -m harness._aux_entry statusline",
+      "refreshInterval": 5
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit|Monitor|Agent|Task|Skill|Grep|Glob|WebFetch|WebSearch|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._hook_entry claude-code PreToolUse",
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|NotebookEdit|Agent|Task|Skill|Grep|Glob|WebFetch|WebSearch|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._hook_entry claude-code PostToolUse"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._hook_entry claude-code UserPromptSubmit"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._hook_entry claude-code Stop"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._hook_entry claude-code SessionStart"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._hook_entry claude-code SessionEnd"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._hook_entry claude-code PreCompact"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._aux_entry notification"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._aux_entry permission_request"
+          }
+        ]
+      }
+    ],
+    "ConfigChange": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._aux_entry config_change"
+          }
+        ]
+      }
+    ]
+  }
+}

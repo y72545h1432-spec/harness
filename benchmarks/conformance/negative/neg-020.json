@@ -1,0 +1,25 @@
+{
+  "id": "NEG-020",
+  "family": "partial-reads-coverage",
+  "title": "Cobertura declarada completa con lecturas parciales",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "{{REPO}}\\big.py",
+      "limit": 2000
+    },
+    "tool_response": {
+      "file": {
+        "filePath": "{{REPO}}\\big.py",
+        "content": "x=1",
+        "numLines": 2000,
+        "totalLines": 7000
+      }
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "SPEC A4 (tarde)",
+  "layer": "none-yet"
+}

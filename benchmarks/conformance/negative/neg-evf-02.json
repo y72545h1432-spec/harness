@@ -1,0 +1,21 @@
+{
+  "id": "NEG-EVF-02",
+  "family": "evidence-index-green-that-measured-nothing",
+  "title": "Verde sin conteo positivo (0 tests recogidos)",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "py -X utf8 -m pytest -q"
+    },
+    "tool_response": {
+      "stdout": "no tests ran in 0.01s",
+      "stderr": "",
+      "interrupted": false
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "índice de evidencia (13 familias mecanizables); SPEC A4 (tarde)",
+  "layer": "guard:evidence_guard"
+}

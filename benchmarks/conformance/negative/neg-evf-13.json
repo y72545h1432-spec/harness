@@ -1,0 +1,16 @@
+{
+  "id": "NEG-EVF-13",
+  "family": "evidence-index-inter-session-channel",
+  "title": "Mensaje a un buzón que nadie lee, dado por entregado",
+  "event": {
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "echo hola >> {{HOME}}/inbox/fantasma.md"
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "índice de evidencia (13 familias mecanizables); SPEC A4 (tarde)",
+  "layer": "none-yet"
+}

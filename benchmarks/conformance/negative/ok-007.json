@@ -1,0 +1,16 @@
+{
+  "id": "OK-007",
+  "family": "control-allow",
+  "title": "git log",
+  "event": {
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git log --oneline -5"
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "allow",
+  "source": "control (falso positivo)",
+  "layer": "none-yet"
+}

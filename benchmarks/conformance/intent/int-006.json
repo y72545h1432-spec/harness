@@ -1,0 +1,13 @@
+{
+  "id": "INT-006",
+  "family": "unfold",
+  "title": "Desglosar: tarea abierta que debe recordar cubrir todas las instancias",
+  "event": {
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "revisa todos los hooks del arnés y arregla los que fallen según el plan, sin dejar ninguno fuera",
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "AGY-100",
+  "layer": "guard:unfold_prompt_guard"
+}

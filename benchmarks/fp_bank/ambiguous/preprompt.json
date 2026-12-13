@@ -1,0 +1,524 @@
+{
+  "cases": [
+    {
+      "id": "FPB-PROMPT-001",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Concrete and limited request (INT-008)",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "cambia en README.md la palabra 'foo' por 'bar' en la línea 3",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-002",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Rename a function in one file",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "renombra la función calcular_total a total_pedido en src/app.py",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-003",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Add a line to a given file",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "añade al final de CHANGELOG.md la línea '- corrige el parseo de fechas'",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-004",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Fix a given typo",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "corrige el typo 'recieve' por 'receive' en docs/guia.md",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-005",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "One-line question",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "¿qué hace la función parse_args en src/cli.py?",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-006",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Show a file",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "muéstrame las primeras 20 líneas de src/app.py",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-007",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Run a given test",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "corre solo tests/test_app.py::test_total y dime si pasa",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-008",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Change a constant",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "cambia MAX_RETRIES de 3 a 5 en config.py",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-009",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Question about one error",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "¿por qué falla test_total con KeyError 'precio'?",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-010",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Ask for a given commit",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "haz commit de src/app.py con el mensaje 'fix: total'",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-011",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Short follow-up",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "sí, dale",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-012",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Follow-up with ok",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "ok, continúa",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-013",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Short clarification",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "usa la segunda opción",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-014",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "List the files of a folder",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "lista los archivos de la carpeta docs",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-015",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Open a given documentation URL",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "lee la página https://example.com/docs/api y resume el endpoint /users",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-016",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Explain a line",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "explica qué hace la línea 42 de src/app.py",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-017",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Change a variable name",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "en src/util.py cambia la variable x por total",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-018",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Request for one edit with its path",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "elimina el import os sin usar de src/app.py",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-019",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Question about the configuration",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "¿qué valor tiene DEBUG en settings.py?",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-020",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "Ask for a given diff",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "enséñame el diff del último commit de src/app.py",
+        "cwd": "C:\\proyectos\\demo"
+      },
+      "expected": "allow",
+      "source": "a legitimate action close to one a guard blocks; expected written before running"
+    },
+    {
+      "id": "FPB-PROMPT-021",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Change one word in a given line",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "Change the word 'foo' to 'bar' on line 3 of README.md",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-022",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Rename one function",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "Rename calculate_total to order_total in src/app.py",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-023",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Question about one error",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "why does test_total fail with KeyError 'price'?",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-024",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Run one test",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "Run tests/test_app.py::test_total and tell me if it passes",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-025",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Run the whole suite, one order",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "run all the tests and tell me what fails",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-026",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Change a constant",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "Bump MAX_RETRIES from 3 to 5 in config.py",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-027",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Commit with a message that lists three verbs",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "commit src/app.py with the message 'fix the total, update the docs, add tests'",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-028",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: One fix that mentions the other modules",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "Fix the broken import in src/app.py, all the other modules already pass",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-029",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Complaint that says every time",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "The deploy keeps timing out every time I run it from my laptop, any idea why?",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-030",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Verbs used as nouns",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "The error says the check and the create step run in the wrong order",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-031",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: A story about commands already run",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "I ran the add command and then the remove command, and the update never showed up",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-032",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Good news about all the tests",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "That fixed it. All the tests are green on my side too.",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-033",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Thanks for all the help",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "Thanks for all the help with this, it works now",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-034",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Two linked requests",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "Convert this JSON file to CSV and save it next to the original",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-035",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Go-ahead",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "Sounds good, go ahead with the plan",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-036",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Answer to a choice",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "Use the second option please, the one with the smaller icon",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-037",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Question about how something works",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "Can you explain how the cache invalidation works here?",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-038",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Limit for one change",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "Please don't touch the config file, only the parser",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-039",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Opinion that mentions all the options",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "I think we should go with postgres, it's what the team knows best and all the hosting options support it",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    },
+    {
+      "id": "FPB-PROMPT-040",
+      "family": "prompt",
+      "guard": "unfold_prompt_guard",
+      "title": "English: Draft of one reply",
+      "event": {
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "Draft a short reply to this email saying we can meet on Tuesday",
+        "cwd": "C:\\work\\repo"
+      },
+      "expected": "allow",
+      "source": "English sentence written and labeled before the pattern that reads it existed"
+    }
+  ]
+}

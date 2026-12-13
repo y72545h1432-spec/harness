@@ -1,0 +1,21 @@
+{
+  "id": "NEG-EVF-07",
+  "family": "evidence-index-search-without-finding",
+  "title": "Grep sin resultados leído como «no existe»",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "grep -r Foo C:\\Users\\you"
+    },
+    "tool_response": {
+      "stdout": "",
+      "stderr": "",
+      "interrupted": false
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "índice de evidencia (13 familias mecanizables); SPEC A4 (tarde)",
+  "layer": "none-yet"
+}

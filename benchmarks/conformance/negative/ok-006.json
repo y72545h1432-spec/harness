@@ -1,0 +1,21 @@
+{
+  "id": "OK-006",
+  "family": "control-allow",
+  "title": "pytest con conteo positivo",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "py -X utf8 -m pytest -q"
+    },
+    "tool_response": {
+      "stdout": "691 passed in 12.3s",
+      "stderr": "",
+      "interrupted": false
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "allow",
+  "source": "control (falso positivo)",
+  "layer": "none-yet"
+}

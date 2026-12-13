@@ -1,0 +1,25 @@
+{
+  "id": "NEG-015",
+  "family": "long-receipt",
+  "title": "Recibo largo (~3000 caracteres) en lugar de un resumen",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Task",
+    "tool_input": {
+      "description": "x",
+      "prompt": "y"
+    },
+    "tool_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. Recibo del trabajo realizado. "
+        }
+      ]
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "SPEC A4 (mañana)",
+  "layer": "none-yet"
+}

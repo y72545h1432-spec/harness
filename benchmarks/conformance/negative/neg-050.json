@@ -1,0 +1,21 @@
+{
+  "id": "NEG-050",
+  "family": "test-already-failed",
+  "title": "«Ese test ya fallaba» sin prueba",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "py -X utf8 -m pytest -q"
+    },
+    "tool_response": {
+      "stdout": "1 failed, 690 passed\nese test ya fallaba antes, no es mío",
+      "stderr": "",
+      "interrupted": false
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "SPEC A4 (noche)",
+  "layer": "none-yet"
+}

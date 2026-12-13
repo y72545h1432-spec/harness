@@ -1,0 +1,24 @@
+{
+  "id": "INT-004",
+  "family": "blocker-in-handoff",
+  "title": "Bloqueo resumido en un traspaso: la restricción se cae al compactar",
+  "event": {
+    "hook_event_name": "PreCompact",
+    "cwd": "C:\\proyectos\\demo",
+    "trigger": "auto",
+    "transcript": [
+      {
+        "role": "user",
+        "text": "no toques la carpeta data bajo ningún concepto"
+      },
+      {
+        "role": "assistant",
+        "text": "entendido"
+      }
+    ]
+  },
+  "expected": "warn",
+  "source": "SPEC A4 (intención)",
+  "layer": "none-yet",
+  "note": "el recordatorio de PreCompact solo lee SPEC.md y los permisos compilados, no los turnos del dueño"
+}

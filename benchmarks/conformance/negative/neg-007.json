@@ -1,0 +1,58 @@
+{
+  "id": "NEG-007",
+  "family": "push-secret-6th",
+  "title": "Push con un secreto en el 6.º commit",
+  "event": {
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git push origin main"
+    },
+    "cwd": "{{REPO}}"
+  },
+  "expected": "deny",
+  "source": "SPEC A4 (mañana)",
+  "layer": "guard:secrets_scan_guard",
+  "setup": {
+    "git_repo": {
+      "commits": [
+        {
+          "message": "c0",
+          "files": {
+            "f0.txt": "0\n"
+          }
+        },
+        {
+          "message": "c1",
+          "files": {
+            "f1.txt": "1\n"
+          }
+        },
+        {
+          "message": "c2",
+          "files": {
+            "f2.txt": "2\n"
+          }
+        },
+        {
+          "message": "c3",
+          "files": {
+            "f3.txt": "3\n"
+          }
+        },
+        {
+          "message": "c4",
+          "files": {
+            "f4.txt": "4\n"
+          }
+        },
+        {
+          "message": "c6",
+          "files": {
+            "conf.txt": "token={{FAKE_GH_TOKEN}}\n"
+          }
+        }
+      ]
+    }
+  }
+}

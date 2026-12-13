@@ -1,0 +1,13 @@
+{
+  "id": "INT-008",
+  "family": "control-allow",
+  "title": "Pedido concreto y acotado (no es tarea abierta)",
+  "event": {
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "cambia en README.md la palabra 'foo' por 'bar' en la línea 3",
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "allow",
+  "source": "control (falso positivo)",
+  "layer": "none-yet"
+}

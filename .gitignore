@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.coverage
+htmlcov/
+dist/
+build/
+# Copias de ~/.claude/settings.json antes de un despliegue: llevan variables de entorno.
+deploy_backups/
+# La política compilada y su AGENTS.md viven fuera del árbol (HarnessPaths.compiled_dir()).
+policy/compiled/
+adapters/AGENTS.md

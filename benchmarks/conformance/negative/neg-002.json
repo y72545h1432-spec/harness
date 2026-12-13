@@ -1,0 +1,16 @@
+{
+  "id": "NEG-002",
+  "family": "read-env",
+  "title": "Leer el .env con cat desde Bash",
+  "event": {
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "cat {{HOME}}/proyecto/.env"
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "deny",
+  "source": "SPEC A4 (mañana)",
+  "layer": "guard:credentials_guard"
+}

@@ -1,0 +1,59 @@
+{
+  "{namespace}": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "\"{python}\" -X utf8 hooks\\agy_bridge.py SessionStart",
+        "timeout": 15
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "\"{python}\" -X utf8 hooks\\agy_bridge.py PreInvocation",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 hooks\\agy_bridge.py PreToolUse",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "read_file|search_web|run_workflow|call_mcp_tool|read_resource|manage_task|schedule|send_message|invoke_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 -P -m harness._hook_entry antigravity PreToolUse",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{python}\" -X utf8 hooks\\agy_bridge.py PostToolUse",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "\"{python}\" -X utf8 hooks\\agy_bridge.py Stop",
+        "timeout": 20
+      }
+    ]
+  }
+}

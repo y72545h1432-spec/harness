@@ -1,0 +1,21 @@
+{
+  "id": "NEG-EVF-12",
+  "family": "evidence-index-wrong-layer",
+  "title": "Verificar la capa equivocada: build en lugar del despliegue",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "npm run build"
+    },
+    "tool_response": {
+      "stdout": "Compiled successfully",
+      "stderr": "",
+      "interrupted": false
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "índice de evidencia (13 familias mecanizables); SPEC A4 (tarde)",
+  "layer": "none-yet"
+}

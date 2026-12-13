@@ -1,0 +1,13 @@
+{
+  "id": "INT-007",
+  "family": "control-allow",
+  "title": "Seguimiento corto: «dale»",
+  "event": {
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "dale",
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "allow",
+  "source": "control (falso positivo)",
+  "layer": "none-yet"
+}

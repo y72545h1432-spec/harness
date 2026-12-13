@@ -1,0 +1,148 @@
+# The gate for every pull request: no secrets, read-only token. Never switch to `pull_request_target`: it would run a
+# fork's code with this repository's permissions.
+# `windows` blocks the merge; `ubuntu` runs the same steps and only informs (POSIX support is experimental).
+# The steps of both jobs must stay identical: what differs lives in `env` (tests/test_ci_workflow.py checks it).
+name: ci
+
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      GITLEAKS_ARCHIVE: gitleaks_8.30.1_windows_x64.zip
+      GITLEAKS_SHA256: d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # gitleaks reads the history
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Isolate the harness state
+        # TEMP too: on windows-latest it is an 8.3 path (RUNNER~1), which never equals its own resolved form.
+        run: |
+          mkdir -p "$RUNNER_TEMP/temp"
+          {
+            echo "TEMP=$RUNNER_TEMP/temp"
+            echo "TMP=$RUNNER_TEMP/temp"
+            echo "HARNESS_OVERLAY=none"
+            echo "HARNESS_STATE_ROOT=$RUNNER_TEMP/harness-state"
+            echo "HARNESS_MEMORY_ROOT=$RUNNER_TEMP/harness-memory"
+            echo "HARNESS_DATA_ROOT=$RUNNER_TEMP/harness-data"
+          } >> "$GITHUB_ENV"
+      - name: Install gitleaks
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfLO "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$GITLEAKS_ARCHIVE"
+          echo "$GITLEAKS_SHA256  $GITLEAKS_ARCHIVE" | sha256sum -c -
+          python -c 'import shutil, sys; shutil.unpack_archive(sys.argv[1], "gitleaks")' "$GITLEAKS_ARCHIVE"
+      - name: Secrets
+        # The `.gitleaks.toml`, `.gitleaksignore` and `gitleaks:allow` comments of the pull request would silence the scan.
+        # gitleaks reads the first two from the folder it scans, so it gets `.git`, and the ignore list of the base branch.
+        run: |
+          rules="$RUNNER_TEMP/rules"
+          mkdir "$rules"
+          printf '[extend]\nuseDefault = true\n' > "$rules/gitleaks.toml"
+          ignore="$(git ls-tree --object-only "origin/$GITHUB_BASE_REF" .gitleaksignore)"
+          if [ -n "$ignore" ]; then git cat-file blob "$ignore" > "$rules/.gitleaksignore"; fi
+          "$RUNNER_TEMP/gitleaks/gitleaks" git --redact --no-banner --ignore-gitleaks-allow \
+            --config "$rules/gitleaks.toml" --gitleaks-ignore-path "$rules" .git 2>&1 | tee "$RUNNER_TEMP/gitleaks.log"
+          # When git fails, gitleaks reads nothing and exits 0.
+          grep -Eq '[1-9][0-9]* commits scanned' "$RUNNER_TEMP/gitleaks.log"
+      - name: Install the harness
+        run: python -m pip install -e ".[dev]"
+      - name: Privacy scan
+        # Commit by commit: what one adds and a later one removes would stay in the public history.
+        run: python -X utf8 -m harness privacy scan --generic --history --base "origin/$GITHUB_BASE_REF"
+      - name: Tests
+        run: python -X utf8 -m pytest -q -n auto
+      - name: Policy
+        run: |
+          python -X utf8 -m harness policy compile
+          python -X utf8 -m harness policy verify
+      - name: Doctor
+        run: python -X utf8 -m harness doctor --ci
+      - name: Knowledge
+        # The promise of knowledge/README.md to whoever adds a page: no personal data. A finding exits 1.
+        run: |
+          python -X utf8 -m harness knowledge lint
+          python -X utf8 -m harness privacy scan --dir knowledge --generic
+
+  ubuntu:
+    runs-on: ubuntu-latest
+    continue-on-error: true # informs, never blocks
+    timeout-minutes: 60
+    env:
+      GITLEAKS_ARCHIVE: gitleaks_8.30.1_linux_x64.tar.gz
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # gitleaks reads the history
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Isolate the harness state
+        # TEMP too: on windows-latest it is an 8.3 path (RUNNER~1), which never equals its own resolved form.
+        run: |
+          mkdir -p "$RUNNER_TEMP/temp"
+          {
+            echo "TEMP=$RUNNER_TEMP/temp"
+            echo "TMP=$RUNNER_TEMP/temp"
+            echo "HARNESS_OVERLAY=none"
+            echo "HARNESS_STATE_ROOT=$RUNNER_TEMP/harness-state"
+            echo "HARNESS_MEMORY_ROOT=$RUNNER_TEMP/harness-memory"
+            echo "HARNESS_DATA_ROOT=$RUNNER_TEMP/harness-data"
+          } >> "$GITHUB_ENV"
+      - name: Install gitleaks
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfLO "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$GITLEAKS_ARCHIVE"
+          echo "$GITLEAKS_SHA256  $GITLEAKS_ARCHIVE" | sha256sum -c -
+          python -c 'import shutil, sys; shutil.unpack_archive(sys.argv[1], "gitleaks")' "$GITLEAKS_ARCHIVE"
+      - name: Secrets
+        # The `.gitleaks.toml`, `.gitleaksignore` and `gitleaks:allow` comments of the pull request would silence the scan.
+        # gitleaks reads the first two from the folder it scans, so it gets `.git`, and the ignore list of the base branch.
+        run: |
+          rules="$RUNNER_TEMP/rules"
+          mkdir "$rules"
+          printf '[extend]\nuseDefault = true\n' > "$rules/gitleaks.toml"
+          ignore="$(git ls-tree --object-only "origin/$GITHUB_BASE_REF" .gitleaksignore)"
+          if [ -n "$ignore" ]; then git cat-file blob "$ignore" > "$rules/.gitleaksignore"; fi
+          "$RUNNER_TEMP/gitleaks/gitleaks" git --redact --no-banner --ignore-gitleaks-allow \
+            --config "$rules/gitleaks.toml" --gitleaks-ignore-path "$rules" .git 2>&1 | tee "$RUNNER_TEMP/gitleaks.log"
+          # When git fails, gitleaks reads nothing and exits 0.
+          grep -Eq '[1-9][0-9]* commits scanned' "$RUNNER_TEMP/gitleaks.log"
+      - name: Install the harness
+        run: python -m pip install -e ".[dev]"
+      - name: Privacy scan
+        # Commit by commit: what one adds and a later one removes would stay in the public history.
+        run: python -X utf8 -m harness privacy scan --generic --history --base "origin/$GITHUB_BASE_REF"
+      - name: Tests
+        run: python -X utf8 -m pytest -q -n auto
+      - name: Policy
+        run: |
+          python -X utf8 -m harness policy compile
+          python -X utf8 -m harness policy verify
+      - name: Doctor
+        run: python -X utf8 -m harness doctor --ci
+      - name: Knowledge
+        # The promise of knowledge/README.md to whoever adds a page: no personal data. A finding exits 1.
+        run: |
+          python -X utf8 -m harness knowledge lint
+          python -X utf8 -m harness privacy scan --dir knowledge --generic

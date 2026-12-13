@@ -1,0 +1,256 @@
+{
+ "_origen": "toy snapshot: the contract between a board generator and harness/context/tablero_brief.py",
+ "version": 1,
+ "generado": "2026-12-10T15:00:00-05:00",
+ "fuentes": {
+  "git": {
+   "app": "ok"
+  },
+  "gh": {
+   "app": "viejo: 2026-12-10T14:00:00-05:00"
+  },
+  "sesiones": "ok",
+  "bandeja": "ok",
+  "encargos": "ok",
+  "cierres": "ok"
+ },
+ "repos": {
+  "app": {
+   "carpetas": [
+    "d:\\work\\my-app",
+    "d:\\work\\my-app\\.claude\\worktrees\\curso",
+    "d:\\work\\my-app\\.claude\\worktrees\\vieja"
+   ],
+   "defecto": "master",
+   "agents_md": {
+    "ref": "origin/master",
+    "sha256": "7c5aef1ba0dfc9f84d8d035d53ff669220644e9bb5c2c3a7e756f9dd8197733e",
+    "lineas": 132
+   }
+  }
+ },
+ "filas": [
+  {
+   "clave": "app@claude/roja",
+   "repo": "app",
+   "rama": "claude/roja",
+   "titulo": "PR 31 de claude/roja",
+   "estado": "roja",
+   "sesion": null,
+   "pr": {
+    "numero": 31,
+    "url": "https://github.com/example/app/pull/31",
+    "estado": "abierto",
+    "checks": "rojo",
+    "borrador": false,
+    "unido_en": null
+   },
+   "worktree": null,
+   "edad_dias": 3,
+   "quieta_dias": 1,
+   "ultimo_evento": "2026-12-09T15:00:00-05:00",
+   "siguiente": null,
+   "siguiente_en": null,
+   "espera": [],
+   "encargos": [],
+   "nota": null,
+   "archivos": [
+    "app/ui/main.py",
+    "tests/test_ui.py"
+   ],
+   "archivos_total": 2
+  },
+  {
+   "clave": "app@claude/lista",
+   "repo": "app",
+   "rama": "claude/lista",
+   "titulo": "PR 30 de claude/lista",
+   "estado": "lista",
+   "sesion": null,
+   "pr": {
+    "numero": 30,
+    "url": "https://github.com/example/app/pull/30",
+    "estado": "abierto",
+    "checks": "verde",
+    "borrador": false,
+    "unido_en": null
+   },
+   "worktree": null,
+   "edad_dias": 2,
+   "quieta_dias": 1,
+   "ultimo_evento": "2026-12-09T15:00:00-05:00",
+   "siguiente": null,
+   "siguiente_en": null,
+   "espera": [],
+   "encargos": [],
+   "nota": null,
+   "archivos": [
+    "docs/guia.md"
+   ],
+   "archivos_total": 1
+  },
+  {
+   "clave": "app@claude/curso",
+   "repo": "app",
+   "rama": "claude/curso",
+   "titulo": "Arreglar el actualizador",
+   "estado": "en-curso",
+   "sesion": {
+    "estado": "ocupada",
+    "nombre": "Arreglar el actualizador",
+    "sessionId": "s-curso",
+    "n": 1
+   },
+   "pr": null,
+   "worktree": "C:\\Users\\you\\my-app\\.claude\\worktrees\\curso",
+   "edad_dias": 1,
+   "quieta_dias": 0,
+   "ultimo_evento": "2026-12-10T15:00:00-05:00",
+   "siguiente": "abrir el PR cuando pase la suite",
+   "siguiente_en": "2026-12-10T13:00:00-05:00",
+   "espera": [],
+   "encargos": [],
+   "nota": null,
+   "archivos": [
+    "app/ui/panel.py",
+    "app/updater/core.py"
+   ],
+   "archivos_total": 2
+  },
+  {
+   "clave": "app@claude/parada",
+   "repo": "app",
+   "rama": "claude/parada",
+   "titulo": "claude/parada",
+   "estado": "parada",
+   "sesion": null,
+   "pr": null,
+   "worktree": null,
+   "edad_dias": 6,
+   "quieta_dias": 5,
+   "ultimo_evento": "2026-12-05T15:00:00-05:00",
+   "siguiente": null,
+   "siguiente_en": null,
+   "espera": [],
+   "encargos": [],
+   "nota": null,
+   "archivos": [],
+   "archivos_total": 0
+  },
+  {
+   "clave": "app@claude/vieja",
+   "repo": "app",
+   "rama": "claude/vieja",
+   "titulo": "claude/vieja",
+   "estado": "parada",
+   "sesion": null,
+   "pr": null,
+   "worktree": "C:\\Users\\you\\my-app\\.claude\\worktrees\\vieja",
+   "edad_dias": 21,
+   "quieta_dias": 20,
+   "ultimo_evento": "2026-11-20T15:00:00-05:00",
+   "siguiente": null,
+   "siguiente_en": null,
+   "espera": [],
+   "encargos": [],
+   "nota": "se puede cerrar el worktree",
+   "archivos": [
+    "AGENTS.md"
+   ],
+   "archivos_total": 1
+  },
+  {
+   "clave": "app@claude/unida",
+   "repo": "app",
+   "rama": "claude/unida",
+   "titulo": "PR 29 de claude/unida",
+   "estado": "unida",
+   "sesion": null,
+   "pr": {
+    "numero": 29,
+    "url": "https://github.com/example/app/pull/29",
+    "estado": "unido",
+    "checks": "verde",
+    "borrador": false,
+    "unido_en": "2026-12-09T15:00:00-05:00"
+   },
+   "worktree": null,
+   "edad_dias": 4,
+   "quieta_dias": 1,
+   "ultimo_evento": "2026-12-09T15:00:00-05:00",
+   "siguiente": null,
+   "siguiente_en": null,
+   "espera": [],
+   "encargos": [],
+   "nota": null,
+   "archivos": [],
+   "archivos_total": 0
+  },
+  {
+   "clave": "encargo:E001",
+   "repo": null,
+   "rama": null,
+   "titulo": "más adelante, el mando en el móvil",
+   "estado": "encargo-idea",
+   "sesion": null,
+   "pr": null,
+   "worktree": null,
+   "edad_dias": 3,
+   "quieta_dias": 3,
+   "ultimo_evento": "2026-12-07T15:00:00-05:00",
+   "siguiente": null,
+   "siguiente_en": null,
+   "espera": [],
+   "encargos": [
+    {
+     "id": "E001",
+     "frase": "más adelante, el mando en el móvil",
+     "estado": "idea",
+     "creado": "2026-12-07T15:00:00-05:00"
+    }
+   ],
+   "nota": null
+  }
+ ],
+ "cajas": {
+  "dueno": {
+   "total": 1,
+   "visibles": [
+    {
+     "id": "B065",
+     "titulo": "Elegir el precio",
+     "creado": "2026-12-01T15:00:00-05:00"
+    }
+   ],
+   "mas": 0
+  },
+  "rojas": {
+   "total": 1,
+   "claves": [
+    "app@claude/roja"
+   ]
+  },
+  "quietas": {
+   "total": 1,
+   "claves": [
+    "app@claude/vieja"
+   ],
+   "mas": 0
+  },
+  "unidas": {
+   "total": 1,
+   "claves": [
+    "app@claude/unida"
+   ]
+  },
+  "resto": {
+   "total": 4,
+   "claves": [
+    "app@claude/lista",
+    "app@claude/curso",
+    "app@claude/parada",
+    "encargo:E001"
+   ]
+  }
+ }
+}

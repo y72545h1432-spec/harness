@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-11-30T07:29:12+00:00",
+  "source": "claude_projects_jsonl_and_antigravity_transcripts",
+  "n_commands": 1500,
+  "guards": {
+    "credentials_guard": {
+      "p50_ms": 0.1899,
+      "p90_ms": 0.9331,
+      "p99_ms": 3.6485,
+      "deny_count": 1,
+      "warn_count": 0,
+      "match_count": 1,
+      "match_rate_pct": 0.067,
+      "note": "match_rate_pct es cota superior de FP (incluye aciertos reales)",
+      "by_reason_prefix": {
+        "Acceso bloqueado a credencial protegida": 1
+      }
+    },
+    "confirm_guard": {
+      "p50_ms": 0.088,
+      "p90_ms": 0.4499,
+      "p99_ms": 1.7284,
+      "deny_count": 5,
+      "warn_count": 0,
+      "match_count": 5,
+      "match_rate_pct": 0.333,
+      "note": "match_rate_pct es cota superior de FP (incluye aciertos reales)",
+      "by_reason_prefix": {
+        "Acción irreversible": 5
+      }
+    },
+    "tool_boundary_guard": {
+      "n_events": 1000,
+      "p50_ms": 0.0016,
+      "p90_ms": 0.0036,
+      "p99_ms": 0.0071,
+      "deny_count": 0,
+      "warn_count": 0,
+      "match_count": 0,
+      "match_rate_pct": 0.0,
+      "note": "match_rate_pct es cota superior de FP (incluye aciertos reales)",
+      "by_reason_prefix": {},
+      "unmapped_tools_seen": {}
+    }
+  }
+}

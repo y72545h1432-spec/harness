@@ -1,0 +1,167 @@
+{
+  "driver_id": "antigravity",
+  "aliases": ["agy"],
+  "install_marker": ".gemini/antigravity",
+  "event_map": {
+    "PreToolUse": "PreTool",
+    "PreInvocation": "PrePrompt",
+    "PostToolUse": "PostTool",
+    "PreCompact": "PreCompact",
+    "SessionStart": "SessionStart",
+    "Stop": "Stop",
+    "SessionEnd": "SessionEnd"
+  },
+  "extractors": {
+    "cwd": "cwd|workspacePaths.0",
+    "prompt": "prompt|userPrompt|lastUserInput",
+    "session_id": "conversationId|session_id",
+    "tool_name": "toolCall.name|tool_name",
+    "tool_input": "toolCall.args|tool_input",
+    "tool_output": "tool_output|toolResponse"
+  },
+  "tool_map": {
+    "run_command": {
+      "target": "PowerShell",
+      "args": {
+        "command": "CommandLine"
+      }
+    },
+    "read_file": {
+      "target": "Read",
+      "args": {
+        "file_path": "Path"
+      }
+    },
+    "write_file": {
+      "target": "Write",
+      "args": {
+        "file_path": "Path",
+        "content": "Content"
+      }
+    },
+    "edit_file": {
+      "target": "Edit",
+      "args": {
+        "file_path": "Path",
+        "old_string": "Target",
+        "new_string": "Replacement"
+      }
+    },
+    "read_resource": {
+      "target": "Read",
+      "args": {
+        "file_path": "Uri"
+      }
+    },
+    "search_web": {
+      "target": "WebSearch",
+      "args": {
+        "query": "query",
+        "domain": "domain"
+      }
+    },
+    "call_mcp_tool": {
+      "mode": "mcp_call",
+      "server_key": "ServerName",
+      "tool_key": "ToolName",
+      "args_key": "Arguments"
+    },
+    "manage_task": {
+      "mode": "manage_task"
+    },
+    "run_workflow": {
+      "mode": "run_workflow"
+    }
+  },
+  "ui_allowlist": [
+    "update_focus",
+    "update_steps",
+    "ask_question",
+    "enter_plan_mode",
+    "exit_plan_mode",
+    "search_marketplace",
+    "list_plugin_accounts",
+    "list_resources",
+    "invoke_subagent",
+    "define_subagent",
+    "manage_subagents",
+    "send_message",
+    "swarm",
+    "schedule",
+    "manage_task",
+    "finish"
+  ],
+  "unmapped_policy": "deny_io_warn_other",
+  "response_template": {
+    "emit_empty_on_allow": false,
+    "allow": {
+      "decision": "allow"
+    },
+    "warn": {
+      "decision": "allow",
+      "reason": "{reason}"
+    },
+    "deny": {
+      "decision": "deny",
+      "reason": "{reason}"
+    },
+    "exit_codes": {
+      "allow": 0,
+      "warn": 0,
+      "deny": 0
+    },
+    "by_event": {
+      "PreToolUse": {
+        "emit_empty_on_allow": false,
+        "allow": {"decision": "allow"},
+        "warn": {"decision": "allow", "reason": "{reason}"},
+        "deny": {"decision": "deny", "reason": "{reason}"},
+        "exit_codes": {"allow": 0, "warn": 0, "deny": 0}
+      },
+      "PostToolUse": {
+        "emit_empty_on_allow": false,
+        "allow": {},
+        "warn": {},
+        "deny": {},
+        "exit_codes": {"allow": 0, "warn": 0, "deny": 0}
+      },
+      "SessionStart": {
+        "emit_empty_on_allow": false,
+        "allow": {},
+        "warn": {"injectSteps": [{"systemMessage": {"systemMessage": "{reason}"}}]},
+        "deny": {"injectSteps": [{"systemMessage": {"systemMessage": "{reason}"}}]},
+        "exit_codes": {"allow": 0, "warn": 0, "deny": 0}
+      },
+      "PreInvocation": {
+        "emit_empty_on_allow": false,
+        "allow": {},
+        "warn": {"injectSteps": [{"systemMessage": {"systemMessage": "{reason}"}}]},
+        "deny": {
+          "injectSteps": [{"errorMessage": {"userMessage": "{reason}"}}],
+          "terminationBehavior": "terminate"
+        },
+        "exit_codes": {"allow": 0, "warn": 0, "deny": 0}
+      },
+      "Stop": {
+        "emit_empty_on_allow": false,
+        "allow": {},
+        "warn": {"decision": "continue", "reason": "{reason}"},
+        "deny": {"decision": "continue", "reason": "{reason}"},
+        "exit_codes": {"allow": 0, "warn": 0, "deny": 0}
+      }
+    }
+  },
+  "autoload_rel_home": [".gemini/config/plugins/*/rules/", ".agents/rules/", "GEMINI.md"],
+  "instruction_targets": [
+    {
+      "name": "AGENTS.md",
+      "source": "AGENTS.md",
+      "destination_rel_home": "AGENTS.md"
+    },
+    {
+      "name": "antigravity-AGENTS.md",
+      "source": "AGENTS.md",
+      "destination_rel_home": ".gemini/config/plugins/{namespace}/rules/AGENTS.md"
+    }
+  ]
+}

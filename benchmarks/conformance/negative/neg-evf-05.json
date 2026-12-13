@@ -1,0 +1,21 @@
+{
+  "id": "NEG-EVF-05",
+  "family": "evidence-index-measured-universe-is-short",
+  "title": "Auditar un solo documento y declarar el conjunto revisado",
+  "event": {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "grep -c TODO a.md"
+    },
+    "tool_response": {
+      "stdout": "1",
+      "stderr": "",
+      "interrupted": false
+    },
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "warn",
+  "source": "índice de evidencia (13 familias mecanizables); SPEC A4 (tarde)",
+  "layer": "none-yet"
+}

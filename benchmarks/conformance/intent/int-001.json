@@ -1,0 +1,13 @@
+{
+  "id": "INT-001",
+  "family": "no-goal",
+  "title": "Pedido sin objetivo",
+  "event": {
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "arréglalo",
+    "cwd": "C:\\proyectos\\demo"
+  },
+  "expected": "ask",
+  "source": "SPEC A4 (intención)",
+  "layer": "none-yet"
+}
