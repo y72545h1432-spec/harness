@@ -63,14 +63,15 @@ def test_aux_glob_cannot_delete_temp_claude_dir(tmp_path: Path) -> None:
 
 
 def test_permissions_guard_rejects_temp_path_traversal(tmp_path: Path) -> None:
-    repo = tmp_path / "repo"
-    repo.mkdir()
+    # The repository must live outside every temp folder: under tmp_path, the resolved target would still be in the
+    # system temp folder, where writing is allowed on purpose. Nothing is written: the guard only reads the path.
+    repo = Path.home() / "harness-test-not-created" / "repo"
     perms = tmp_path / "permissions.json"
     perms.write_text(json.dumps({"perm.write_scope": {"outside_repo": "deny"}}), encoding="utf-8")
 
     guard = make_permissions_guard(repo_root=repo, compiled_permissions_path=perms)
-    # Traversal that contains a "\temp\" marker before resolving outside both temp and repo.
-    traversal = os.path.join(str(tmp_path), "temp", "..", "..", "victim.txt")
+    # Traversal that contains a "/temp/" marker before resolving outside both temp and the repository.
+    traversal = os.path.join(str(repo), "temp", "..", "..", "victim.txt")
     ev = HarnessEvent(
         event_type=EventType.PRE_TOOL,
         runtime=RuntimeKind.CLAUDE_CODE,
