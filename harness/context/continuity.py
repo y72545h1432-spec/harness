@@ -274,9 +274,11 @@ def _git_working_snapshot(cwd: str) -> tuple[list[str], str]:
     last_commit = ""
     try:
         st = subprocess.run(
-            ["git", "-C", cwd, "status", "--short"],
+            ["git", "-c", "core.quotepath=off", "-C", cwd, "status", "--short"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=1.5,
             check=False,
         )
@@ -286,9 +288,11 @@ def _git_working_snapshot(cwd: str) -> tuple[list[str], str]:
                 if part:
                     dirty.append(part[:80])
         lg = subprocess.run(
-            ["git", "-C", cwd, "log", "-1", "--oneline"],
+            ["git", "-c", "core.quotepath=off", "-C", cwd, "log", "-1", "--oneline"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=1.5,
             check=False,
         )

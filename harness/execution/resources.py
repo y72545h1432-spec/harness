@@ -158,6 +158,25 @@ def check_ram_admission(
     return AdmissionDecision(allowed=True, reason="RAM is within the limits", free_gb=free_gb)
 
 
+def _win_job_dlls():
+    """Private WinDLL instances with explicit 64-bit HANDLE (`c_void_p`) signatures."""
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    ntdll = ctypes.WinDLL("ntdll", use_last_error=True)
+    k32.CreateJobObjectW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p]
+    k32.CreateJobObjectW.restype = ctypes.c_void_p
+    k32.SetInformationJobObject.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_uint]
+    k32.SetInformationJobObject.restype = ctypes.c_int
+    k32.AssignProcessToJobObject.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    k32.AssignProcessToJobObject.restype = ctypes.c_int
+    k32.TerminateJobObject.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+    k32.TerminateJobObject.restype = ctypes.c_int
+    k32.CloseHandle.argtypes = [ctypes.c_void_p]
+    k32.CloseHandle.restype = ctypes.c_int
+    ntdll.NtResumeProcess.argtypes = [ctypes.c_void_p]
+    ntdll.NtResumeProcess.restype = ctypes.c_long
+    return k32, ntdll
+
+
 def _kill_on_close_job(k32) -> int:
     """Job Object que mata a todos sus procesos al cerrarse su último identificador."""
     job = k32.CreateJobObjectW(None, None)
@@ -177,7 +196,7 @@ def _kill_on_close_job(k32) -> int:
     return job
 
 
-def _popen_in_job(k32, job: int, cmd: Sequence[str] | str, **kwargs) -> subprocess.Popen:
+def _popen_in_job(k32, ntdll, job: int, cmd: Sequence[str] | str, **kwargs) -> subprocess.Popen:
     """Arranca `cmd` ya dentro de `job`. Nace suspendido: si corriera antes de entrar, un hijo suyo quedaría fuera y nada
     lo mataría. Si no entra, no llega a correr (`OSError`)."""
     proc = subprocess.Popen(cmd, creationflags=_CREATE_SUSPENDED, **kwargs)
@@ -186,7 +205,7 @@ def _popen_in_job(k32, job: int, cmd: Sequence[str] | str, **kwargs) -> subproce
         if not k32.AssignProcessToJobObject(job, handle):
             raise OSError("the process could not enter its Job Object, so it was not started")
         # `Popen` cierra el identificador del hilo, que es lo que pide `ResumeThread`.
-        if ctypes.windll.ntdll.NtResumeProcess(handle) != 0:
+        if ntdll.NtResumeProcess(handle) != 0:
             raise OSError("the process of the Job Object could not be resumed")
     except BaseException:
         proc.kill()
@@ -221,12 +240,13 @@ def run_in_job_object(
             check=False,
         )
 
-    k32 = ctypes.windll.kernel32
+    k32, ntdll = _win_job_dlls()
     job = _kill_on_close_job(k32)
     job_closed = False
     try:
         proc = _popen_in_job(
             k32,
+            ntdll,
             job,
             cmd,
             cwd=str(cwd) if cwd else None,
@@ -270,15 +290,15 @@ def stream_in_job_object(
     La entrada es un fichero para que llegue byte a byte (una tubería de texto cambiaría los saltos de línea). Si
     `on_line` lanza, una línea pasa de `max_line_bytes` (`OutputLineTooLong`) o se pasa `timeout_s` (`TimeoutExpired`),
     mata el árbol entero de procesos: en Windows, el Job Object; en el resto, el grupo."""
-    windows = os.name == "nt" and hasattr(ctypes, "windll")
-    k32 = ctypes.windll.kernel32 if windows else None
+    windows = os.name == "nt" and hasattr(ctypes, "WinDLL")
+    k32, ntdll = _win_job_dlls() if windows else (None, None)
     job = _kill_on_close_job(k32) if windows else None
     expired = threading.Event()
     try:
         with open(stdin_file, "rb") as stdin, tempfile.TemporaryFile() as stderr:
             options = dict(cwd=str(cwd) if cwd else None, env=dict(env) if env is not None else None, stdin=stdin,
                            stdout=subprocess.PIPE, stderr=stderr)
-            proc = (_popen_in_job(k32, job, list(cmd), **options) if windows
+            proc = (_popen_in_job(k32, ntdll, job, list(cmd), **options) if windows
                     else subprocess.Popen(list(cmd), start_new_session=True, **options))
 
             def _kill() -> None:

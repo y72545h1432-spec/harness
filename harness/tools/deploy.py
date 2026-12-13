@@ -385,7 +385,7 @@ def deploy_code_root(code_root: Path) -> Path:
     try:
         out = subprocess.run(
             ["git", "-C", str(root), "rev-parse", "--path-format=absolute", "--git-common-dir"],
-            capture_output=True, text=True, timeout=15, check=True,
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15, check=True,
         ).stdout.strip()
     except (OSError, subprocess.SubprocessError):
         return root

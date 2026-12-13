@@ -171,7 +171,13 @@ class _InstallScan(_DirWalk):
         args = words[k + 1:]
         if _SELF_PYTHON.match(name):
             name, args = next(iter(_self_module_calls(words[k:])), ("", []))
-        name = "pip" if _SELF_PIP.match(name) else name.removesuffix(".cmd")
+        if _SELF_PIP.match(name):
+            name = "pip"
+        else:
+            for ext in (".cmd", ".ps1", ".bat"):
+                if name.endswith(ext):
+                    name = name[: -len(ext)]
+                    break
         manager = _MANAGERS.get(name)
         if manager is not None:
             self._spend(len(args))
