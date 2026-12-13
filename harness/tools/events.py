@@ -151,7 +151,7 @@ def resolve_event_type(driver: DriverSpec | None, raw_event: str) -> EventType:
 
 def extract_tool_output(driver: DriverSpec | None, payload: dict[str, Any]) -> str:
     """Extrae la salida de herramienta según `driver.extractors['tool_output']`."""
-    expr = (driver.extractors.get("tool_output") if driver is not None else None) or "tool_output|tool_response"
+    expr = (driver.extractors.get("tool_output") if driver is not None else None) or "tool_output|tool_response|toolResponse"
     val = _lookup_dotted(payload, expr)
     if val is None:
         return ""

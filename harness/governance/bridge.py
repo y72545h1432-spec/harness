@@ -472,6 +472,12 @@ def handle_runtime_event(
             prune_outputs_cache(cache_dir)
 
     event_name = _runtime_event_name(event_type, payload, resolved_driver)
+    if event_type is EventType.STOP and (payload.get("continuationActive") or payload.get("stop_hook_active")):
+        if resolved_driver is not None:
+            tmpl = resolve_event_template(resolved_driver.response_template, event_name, event_type)
+            exit_codes = dict(tmpl.get("exit_codes") or {})
+            return int(exit_codes.get("allow", 0)), _render_template(dict(tmpl.get("allow") or {}), "", event_name)
+        return 0, {}
     if resolved_driver is not None:
         tmpl = resolve_event_template(resolved_driver.response_template, event_name, event_type)
         exit_codes = dict(tmpl.get("exit_codes") or {})
