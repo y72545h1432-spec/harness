@@ -1,5 +1,7 @@
 # Harness
 
+Also in Spanish: [README.es.md](README.es.md).
+
 ## Vision
 
 A harness anyone can install and use, where the line between an expert at building harnesses and someone just starting
@@ -25,7 +27,15 @@ rules file: its hooks are not installed, so **the guards do not run there** unti
 
 Why each guard exists, and what it costs, is measured in `knowledge/guards/sim.jsonl`.
 
+Those four parts are only the start. [CAPABILITIES.md](CAPABILITIES.md) lists everything the harness does, generated
+from the code so that nothing is left out: every command (memory shared between sessions, false-positive tracking, usage
+reports, privacy scan, pull request review, branch protection, an MCP server and more), every skill, every guard with
+its measured card and what each layer is responsible for.
+
 ## Install
+
+This section installs everything. To take only one part, such as the rules for another agent, a skill or the ideas
+behind the guards, with the folders that should come with it, see [INSTALL.md](INSTALL.md).
 
 You need Windows, Python 3.12 or later, git and Claude Code 2.1.295 or later (older versions ignore the setting that
 blocks a tool when its hook fails, and `install` warns about it). macOS and Linux are experimental: expect rough edges.
@@ -63,7 +73,7 @@ The agent cannot fix this. Do it yourself, from your own terminal:
 
 | Profile | For | What it adds |
 | --- | --- | --- |
-| `general` (default) | Any kind of work | The protections that are always on, checks for evidence, weakened tests, unknown packages and truncated code, five skills and a few short rules |
+| `general` (default) | Any kind of work | The protections that are always on, checks for evidence, weakened tests, unknown packages and truncated code, seven skills and a few short rules |
 | `projects` | Long-running projects with several sessions or agents | Everything in `general`, plus rules for commits, branches, handoffs and briefs, a reminder to break down large requests, a guard that keeps one skill from citing another and the `orchestrate-lead-session` skill |
 
 `knowledge/profiles.md` lists every piece, its profile and the reason. To choose the second one:

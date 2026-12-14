@@ -188,9 +188,10 @@ def test_un_pycache_fuera_de_un_repo_se_puede_borrar():
 def test_miles_de_llaves_no_atascan_el_recorrido(walk, posix):
     # Cada `{` abre un bloque; mirar qué palabras van antes de cada una, desde el principio, crece con el cuadrado.
     text = "Remove-Item a " + "{" * 5000
-    started = time.perf_counter()
+    # CPU time of this process: a busy CI runner with parallel workers stretches the wall clock, not the work done here.
+    started = time.process_time()
     try:
         walk(".").scan(text, posix)
     except guards._TooComplex:
         pass
-    assert (time.perf_counter() - started) < 0.15
+    assert (time.process_time() - started) < 0.15

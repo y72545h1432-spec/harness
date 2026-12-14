@@ -71,6 +71,10 @@ def _resolve_active_repo_root(payload: dict) -> Path | None:
     """Resuelve la raíz git o carpeta del `cwd` recibido en payload (o None si falta)."""
     raw_cwd = str(payload.get("cwd") or "").strip()
     if not raw_cwd:
+        ws = payload.get("workspacePaths")
+        if isinstance(ws, list) and ws:
+            raw_cwd = str(ws[0] or "").strip()
+    if not raw_cwd:
         return None
     cwd_path = Path(raw_cwd)
     if not cwd_path.exists():
@@ -80,6 +84,8 @@ def _resolve_active_repo_root(payload: dict) -> Path | None:
             ["git", "-C", str(cwd_path), "rev-parse", "--show-toplevel"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=2,
             check=False,
         )

@@ -72,7 +72,13 @@ _HOOK_RUNTIMES = "claude-code|antigravity"
 _AUX_EVENTS = "notification|permission_request|config_change|statusline"
 # Empieza por un intérprete (`"…python…"`, `"….exe"`, `py`, `python`, una ruta a un `.exe`) y sus banderas: una orden
 # que solo nombra el módulo o la ruta (`echo -m harness._hook_entry ...`) no es del arnés.
-_INTERPRETER = r'^\s*(?:"[^"]*(?:python[^"]*|\.exe)"|py(?:thon[\d.]*)?(?:\.exe)?|[^\s"]+\.exe)(?:\s+-X\s+\S+|\s+-[A-Za-z]+)*\s+'
+_INTERPRETER = (
+    r'^\s*(?:"[^"]*(?:python[^"]*|\.exe)"'
+    r'|py(?:thon[\d.]*)?(?:\.exe)?'
+    r'|[^\s"]+\.exe'
+    r'|/[^\s"]*/python[\d.]*)'
+    r'(?:\s+-X\s+\S+|\s+-[A-Za-z]+)*\s+'
+)
 
 
 def _entry(module: str) -> str:

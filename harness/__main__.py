@@ -146,6 +146,131 @@ def _cmd_knowledge_guards(check: bool) -> int:
     return 1 if extra else 0
 
 
+def _cmd_knowledge_translations(stamp_path: str | None) -> int:
+    from harness.observability import translations
+
+    code_root = resolve_paths().code_root
+    if stamp_path:
+        try:
+            print(translations.stamp(Path(stamp_path).resolve()))
+        except ValueError as exc:
+            print(f"knowledge translations: {exc}")
+            return 1
+        return 0
+    found = translations.problems(code_root)
+    for line in found:
+        print(line)
+    if found:
+        return 1
+    print(f"knowledge translations: {len(translations.translations(code_root))} up to date")
+    return 0
+
+
+def _cmd_knowledge_install_guide(check: bool) -> int:
+    from harness.observability import install_guide
+
+    code_root = resolve_paths().code_root
+    found = install_guide.problems(code_root)
+    for problem in found:
+        print(f"knowledge install-guide: {problem}")
+    if found:
+        return 1
+    if check:
+        if install_guide.stale(code_root):
+            print("knowledge install-guide: INSTALL.md is out of date; run `harness knowledge install-guide`")
+            return 1
+        print("knowledge install-guide: INSTALL.md is up to date and every folder belongs to a part")
+        return 0
+    print("wrote INSTALL.md" if install_guide.write(code_root) else "knowledge install-guide: no changes")
+    return 0
+
+
+def _cmd_knowledge_capabilities(check: bool) -> int:
+    from harness.observability import capabilities
+
+    code_root = resolve_paths().code_root
+    parser, _sub = build_parser()
+    if check:
+        if capabilities.stale(code_root, parser):
+            print("knowledge capabilities: CAPABILITIES.md is out of date; run `harness knowledge capabilities`")
+            return 1
+        print("knowledge capabilities: CAPABILITIES.md is up to date")
+        return 0
+    print("wrote CAPABILITIES.md" if capabilities.write(code_root, parser) else "knowledge capabilities: no changes")
+    return 0
+
+
+def _cmd_knowledge_evidence(check: bool) -> int:
+    from harness.observability import knowledge_guards
+
+    code_root = resolve_paths().code_root
+    path = code_root / "knowledge" / "EVIDENCE.md"
+    expected = knowledge_guards.render_evidence_table(code_root)
+    if check:
+        if path.is_file() and path.read_text(encoding="utf-8") == expected:
+            print("knowledge evidence: EVIDENCE.md is up to date")
+            return 0
+        print("knowledge evidence: knowledge/EVIDENCE.md is out of date; run `harness knowledge evidence`")
+        return 1
+    changed = knowledge_guards.write_evidence_table(code_root)
+    print("wrote knowledge/EVIDENCE.md" if changed else "knowledge evidence: no changes")
+    return 0
+
+
+def _cmd_knowledge_new(kind: str, slug: str, title: str | None, root: Path | None) -> int:
+    from harness.observability import knowledge_guards
+
+    kroot = root if root is not None else resolve_paths().code_root / "knowledge"
+    try:
+        dest = knowledge_guards.scaffold_piece(kroot, kind=kind, slug=slug, title=title)
+    except (ValueError, FileExistsError) as exc:
+        print(f"knowledge new: {exc}", file=sys.stderr)
+        return 2
+    print(f"created {dest}")
+    return 0
+
+
+def _cmd_dev_gate(no_pytest: bool) -> int:
+    import os
+    import tempfile
+
+    code_root = resolve_paths().code_root
+    py = sys.executable
+    with tempfile.TemporaryDirectory(prefix="harness-gate-") as tmp:
+        env = os.environ.copy()
+        env["HARNESS_OVERLAY"] = "none"
+        env["HARNESS_STATE_ROOT"] = str(Path(tmp) / "state")
+        env["HARNESS_MEMORY_ROOT"] = str(Path(tmp) / "memory")
+        env["HARNESS_DATA_ROOT"] = str(Path(tmp) / "data")
+        steps: list[tuple[str, list[str]]] = [
+            ("policy compile", [py, "-X", "utf8", "-m", "harness", "policy", "compile"]),
+            ("policy verify", [py, "-X", "utf8", "-m", "harness", "policy", "verify"]),
+            ("doctor --ci", [py, "-X", "utf8", "-m", "harness", "doctor", "--ci"]),
+            ("knowledge lint", [py, "-X", "utf8", "-m", "harness", "knowledge", "lint"]),
+            ("privacy scan (knowledge)", [py, "-X", "utf8", "-m", "harness", "privacy", "scan", "--dir", "knowledge", "--generic"]),
+        ]
+        has_origin_main = subprocess.run(
+            ["git", "-C", str(code_root), "rev-parse", "--verify", "origin/main"],
+            capture_output=True, check=False,
+        ).returncode == 0
+        if has_origin_main:
+            steps.append(("privacy scan (history)", [py, "-X", "utf8", "-m", "harness", "privacy", "scan", "--generic", "--history", "--base", "origin/main"]))
+        if not no_pytest:
+            steps.append(("pytest", [py, "-X", "utf8", "-m", "pytest", "-q", "-m", "not slow", "-n", "auto"]))
+        for label, cmd in steps:
+            res = subprocess.run(cmd, cwd=str(code_root), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
+            if res.returncode != 0:
+                print(f"[FAIL] {label}", file=sys.stderr)
+                if res.stdout:
+                    print(res.stdout.strip(), file=sys.stderr)
+                if res.stderr:
+                    print(res.stderr.strip(), file=sys.stderr)
+                return res.returncode
+            print(f"[OK  ] {label}")
+    print("DEV GATE [PASS]")
+    return 0
+
+
 def _cmd_paths() -> int:
     paths = resolve_paths()
     payload = {
@@ -1314,7 +1439,8 @@ def _positive_int(text: str) -> int:
     return value
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> tuple[argparse.ArgumentParser, argparse._SubParsersAction]:
+    """The parser of the core commands, without plugins. `knowledge capabilities` reads it to list them all."""
     parser = argparse.ArgumentParser(prog="harness", description="Harness v2 CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -1352,6 +1478,27 @@ def main(argv: list[str] | None = None) -> int:
     know_guards = know_sub.add_parser("guards", help="Write one page per guard of the core in knowledge/guards/ from its "
                                                      "SIM card, the guard registry and the false-positive bank")
     know_guards.add_argument("--check", action="store_true", help="Write nothing; exit 1 if a page is out of date")
+    know_ev = know_sub.add_parser("evidence", help="Write knowledge/EVIDENCE.md summary table of all core guards")
+    know_ev.add_argument("--check", action="store_true", help="Write nothing; exit 1 if EVIDENCE.md is out of date")
+    know_cap = know_sub.add_parser("capabilities", help="Write CAPABILITIES.md: every command, skill, guard and layer")
+    know_cap.add_argument("--check", action="store_true", help="Write nothing; exit 1 if CAPABILITIES.md is out of date")
+    know_inst = know_sub.add_parser("install-guide", help="Write INSTALL.md from parts.json: the whole harness or "
+                                                          "only one part, with what each part brings along")
+    know_inst.add_argument("--check", action="store_true",
+                           help="Write nothing; exit 1 if INSTALL.md is out of date or a folder belongs to no part")
+    know_tr = know_sub.add_parser("translations", help="Check that every <name>.<lang>.md is up to date with its source")
+    know_tr.add_argument("--stamp", default=None, metavar="TRANSLATION",
+                         help="After updating a translation, write the hash of its source in its first line")
+    know_new = know_sub.add_parser("new", help="Scaffold a new lintable knowledge piece from TEMPLATE.md")
+    know_new.add_argument("kind", choices=("lesson", "research", "benchmark"))
+    know_new.add_argument("slug", help="Lowercase hyphenated filename slug (e.g. windows-path-quoting)")
+    know_new.add_argument("--title", default=None, help="Short title / question heading")
+    know_new.add_argument("--root", type=Path, default=None, help="Knowledge folder (default: knowledge/ of the code)")
+
+    dev_p = sub.add_parser("dev", help="Contributor workflows with isolated throwaway state")
+    dev_sub = dev_p.add_subparsers(dest="dev_cmd", required=True)
+    dev_gate = dev_sub.add_parser("gate", help="Run the full CI gate safely in an isolated temporary state folder")
+    dev_gate.add_argument("--no-pytest", action="store_true", help="Skip pytest and run policy, doctor, lint and privacy checks")
 
     conf_p = sub.add_parser("conformance", help="Shared conformance matrices (negatives and intent)")
     conf_sub = conf_p.add_subparsers(dest="conf_cmd", required=True)
@@ -1567,6 +1714,12 @@ def main(argv: list[str] | None = None) -> int:
     cnt_src.add_argument("--limit", type=int, default=5)
     cnt_src.add_argument("--json", action="store_true")
 
+    return parser, sub
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser, sub = build_parser()
+
     # Un subcomando del núcleo (`hook`, `doctor`...) no carga plugins: solo lo que no es del núcleo puede venir de uno.
     first = next(iter(sys.argv[1:] if argv is None else argv), None)
     if first not in sub.choices:
@@ -1595,6 +1748,18 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_knowledge_lint(args.root)
     if args.command == "knowledge" and args.knowledge_cmd == "guards":
         return _cmd_knowledge_guards(args.check)
+    if args.command == "knowledge" and args.knowledge_cmd == "translations":
+        return _cmd_knowledge_translations(args.stamp)
+    if args.command == "knowledge" and args.knowledge_cmd == "capabilities":
+        return _cmd_knowledge_capabilities(args.check)
+    if args.command == "knowledge" and args.knowledge_cmd == "install-guide":
+        return _cmd_knowledge_install_guide(args.check)
+    if args.command == "knowledge" and args.knowledge_cmd == "evidence":
+        return _cmd_knowledge_evidence(args.check)
+    if args.command == "knowledge" and args.knowledge_cmd == "new":
+        return _cmd_knowledge_new(args.kind, args.slug, args.title, args.root)
+    if args.command == "dev" and args.dev_cmd == "gate":
+        return _cmd_dev_gate(args.no_pytest)
     if args.command == "conformance":
         return _cmd_conformance_run(args.suite, as_json=args.json)
     if args.command == "fp":

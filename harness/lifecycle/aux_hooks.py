@@ -15,6 +15,7 @@ ejecutable; solo anota, nunca bloquea).
 from __future__ import annotations
 
 import hashlib
+import fnmatch
 import json
 import os
 import re
@@ -219,10 +220,39 @@ def _inside(target: str, cwd: str, root: str) -> bool:
         p = os.path.join(cwd, p)
     real = os.path.normcase(os.path.realpath(p))  # sigue enlaces y uniones: si el destino real sale de %TEMP%, no vale
     if glob:
+        if real == root and fnmatch.fnmatchcase("claude", tail.lower()):
+            return False
         return real == root or real.startswith(root + os.sep)
     if real in (root, os.path.join(root, "claude")):
         return False
     return real.startswith(root + os.sep)
+
+
+def _has_unsafe_subcommand_syntax(sub: str) -> bool:
+    """True si un subcomando lleva sustitución de comandos ($(...), `...`) o redirección (> / >>) fuera de comillas simples."""
+    in_single = False
+    i = 0
+    n = len(sub)
+    while i < n:
+        ch = sub[i]
+        if ch == "'":
+            in_single = not in_single
+            i += 1
+            continue
+        if in_single:
+            i += 1
+            continue
+        if ch == "`":
+            return True
+        if ch == "$" and i + 1 < n and sub[i + 1] == "(":
+            return True
+        if ch == ">":
+            # Permitir solo redirecciones benignas como 2>/dev/null, 2>&1, >/dev/null
+            rest = sub[i:].lstrip(">").strip()
+            if not (rest.startswith("/dev/null") or rest.startswith("&1") or rest.startswith("&2") or rest.startswith("$null")):
+                return True
+        i += 1
+    return False
 
 
 def _delete_targets(prog: str, args: list) -> list | None:
@@ -247,7 +277,10 @@ def _delete_targets(prog: str, args: list) -> list | None:
                 continue
             if a.startswith("-") or a.startswith("/"):
                 continue
-            objs.append(a.rstrip(","))
+            for part in a.split(","):
+                part = part.strip()
+                if part:
+                    objs.append(part)
         return objs
     return None
 
@@ -331,9 +364,15 @@ def decide_temp_delete(entry: dict, root: str | None = None, rules: list | None 
             else:
                 vars_.pop(toks[1], None)
             continue
-        if prog.lower() in ("cd", "set-location", "push-location", "pushd") and len(toks) > 1:
-            dest = _expand(toks[-1], vars_)
-            cwd = os.path.join(cwd, _win_path(dest)) if dest else ""
+        if prog.lower() in ("cd", "set-location", "push-location", "pushd"):
+            if len(toks) <= 1 or toks[-1] == "-":
+                cwd = ""
+            else:
+                dest = _expand(toks[-1], vars_)
+                cwd = os.path.join(cwd, _win_path(dest)) if dest else ""
+            continue
+        if prog.lower() in ("popd", "pop-location"):
+            cwd = ""
             continue
         objs = _delete_targets(prog, toks[1:])
         if objs is not None:
@@ -350,6 +389,8 @@ def decide_temp_delete(entry: dict, root: str | None = None, rules: list | None 
                         return None, "a target outside the temporary folder, or that cannot be resolved"
             deleted = True
             continue
+        if _has_unsafe_subcommand_syntax(s):
+            return None, "another subcommand uses command substitution or redirection"
         if _hits_rule(tool, s, rules):
             return None, "another subcommand matches an ask or deny rule"
         if mode != "bypassPermissions" and prog.lower() not in HARMLESS:

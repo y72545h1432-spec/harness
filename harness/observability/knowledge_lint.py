@@ -27,7 +27,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 # Files of the root that are not knowledge pieces: they carry no `Method` or `Result`.
-_NOT_PIECES = {"TEMPLATE.md", "profiles.md"}
+_NOT_PIECES = {"TEMPLATE.md", "profiles.md", "OPEN_QUESTIONS.md", "EVIDENCE.md"}
 _SECTIONS = ("Method", "Result")
 _HOPS = 2
 _CARDS = Path("guards") / "sim.jsonl"
@@ -235,6 +235,9 @@ def lint(root: Path, *, guards: Mapping[str, str] | None = None) -> list[Problem
                 continue
             if t.is_dir():
                 t = t / "README.md"
+                if not t.is_file():
+                    problems.append(Problem(rel(p), f"broken link `{link}` (directory has no README.md)", n))
+                    continue
             targets.add(t)
         edges[p] = targets
         problems += [Problem(rel(p), f"undefined reference `{ref}`", n) for n, ref in _undefined_refs(lines)]
@@ -276,6 +279,8 @@ def _card_problems(path: Path, label: str, guards: Mapping[str, str]) -> list[Pr
             out.append(Problem(label, f"card {sim_id} is for `{component}`, which is not a guard of the core", n))
         elif guards[component] != sim_id:
             out.append(Problem(label, f"card {sim_id} is for `{component}`, whose card is {guards[component]}", n))
+        elif component in seen:
+            out.append(Problem(label, f"duplicate card {sim_id} for `{component}`", n))
         else:
             seen.add(component)
     out += [Problem(label, f"guard `{g}` has no card {guards[g]}") for g in sorted(guards) if g not in seen]

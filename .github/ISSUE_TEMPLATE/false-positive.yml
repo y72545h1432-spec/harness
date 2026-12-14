@@ -1,0 +1,42 @@
+name: False positive (safe call blocked)
+description: Report a guard that blocked or warned on a safe, legitimate tool call.
+labels: ["false-positive", "guards"]
+body:
+  - type: input
+    id: guard
+    attributes:
+      label: Guard ID
+      placeholder: e.g. credentials_guard, confirm_guard, heredoc_guard
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Agent runtime
+      options:
+        - Claude Code
+        - Antigravity
+        - Other / CLI
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Redacted command or tool input
+      description: Replace any personal names, paths, emails, or real secrets with placeholders (e.g. C:\Users\<user>, /home/you).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed decision and reason
+      description: Paste the guard decision (deny / ask / warn) and reason text.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Why this should be allowed
+    validations:
+      required: true
